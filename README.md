@@ -96,3 +96,9 @@ Depois de mudar algo, rode `./cpplings validar`, ou `./cpplings validar 12 13`
 para conferir só alguns: ele confere se todo original falha, se toda solução
 passa e se todo erro tem explicação. O código do próprio cpplings é recompilado
 sozinho quando muda.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, modificar e distribuir à vontade, mantendo o aviso
+da licença. O projeto é entregue como está, sem nenhuma garantia, e o autor não
+se responsabiliza por problemas causados pelo uso.
