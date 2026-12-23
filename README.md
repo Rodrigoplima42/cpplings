@@ -1,11 +1,14 @@
-# cpplings
+<p align="center">
+  <img src="logo.svg" alt="cpplings" width="450">
+</p>
 
 100 exercícios curtos para aprender o básico de C++. Cada um é um programa
 quebrado ou incompleto: você conserta, salva e vê o resultado na hora.
 
 > [!IMPORTANT]
 > - **Tudo aqui foi gerado por IA:** o código, os exercícios, as soluções, as
->   dicas e este texto, com o Claude Code, da Anthropic. Pode haver erros.
+>   dicas, a logo e este texto, com o Claude Code, da Anthropic. Pode haver
+>   erros.
 > - **Só funciona em Linux.**
 > - **Inspirado no [rustlings](https://github.com/rust-lang/rustlings)**, os exercícios
 >   de Rust que deram origem à ideia. Este projeto não é oficial nem tem ligação
@@ -87,6 +90,7 @@ rigoroso do que o `g++` sozinho:
 - `lib/vigia.cpp`: o que pega os erros de memória. É ligado a todo exercício.
 - `src/explicador.cpp`: a explicação de cada erro.
 - `compile_flags.txt`: diz ao editor (clangd) onde está o `teste.hpp`.
+- `logo.svg` e `icone.svg`: a logo, com e sem o nome.
 
 A ordem é a do nome dos arquivos. No cabeçalho de um exercício, o bloco
 `// Saída esperada:` é comparado com o que o programa imprime, e o bloco

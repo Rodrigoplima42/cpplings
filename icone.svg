@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="cpplings">
+  <title>cpplings</title>
+  <circle cx="120" cy="120" r="112" fill="#2C62BE"/>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#1C458C" stroke-width="6"/>
+  <!-- espinhos -->
+  <path d="M69.2 141.6 L40.5 143.7 L60.3 122.8 L32.5 115.4 L58.1 102.3 L34.3 86.1 L62.8 82.1 L45.6 59.0 L73.9 64.6 L65.3 37.1 L90.1 51.7 L91.0 22.9 L109.6 44.9 L120.0 18.0 L130.4 44.9 L149.0 22.9 L149.9 51.7 L174.7 37.1 L166.1 64.6 L194.4 59.0 L177.2 82.1 L205.7 86.1 L181.9 102.3 L207.5 115.4 L179.7 122.8 L199.5 143.7 L170.8 141.6 Z" fill="#5A4030" stroke="#5A4030" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M72.9 130.0 L52.2 125.6 L68.1 111.7 L50.4 100.2 L70.2 93.0 L57.8 75.9 L78.9 76.2 L73.3 55.8 L92.9 63.6 L95.0 42.6 L110.6 56.9 L120.0 38.0 L129.4 56.9 L145.0 42.6 L147.1 63.6 L166.7 55.8 L161.1 76.2 L182.2 75.9 L169.8 93.0 L189.6 100.2 L171.9 111.7 L187.8 125.6 L167.1 130.0 Z" fill="#8A644A" stroke="#8A644A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M84 42 H106 M95 31 V53 M134 42 H156 M145 31 V53" stroke="#FFD25E" stroke-width="7" stroke-linecap="round"/>
+  <!-- orelhas e rosto -->
+  <circle cx="80" cy="76" r="13" fill="#D9A77C"/><circle cx="80" cy="77" r="7" fill="#F2B8A0"/><circle cx="160" cy="76" r="13" fill="#D9A77C"/><circle cx="160" cy="77" r="7" fill="#F2B8A0"/>
+  <path d="M120 80 C130 64 154 66 164 84 C176 108 164 168 120 168 C76 168 64 108 76 84 C86 66 110 64 120 80 Z" fill="#F7E2C6"/>
+  <path d="M110 112 Q120 104 130 112 Q129 122 120 123 Q111 122 110 112 Z" fill="#33231A"/>
+  <path d="M110 127 Q115 133 120 127 Q125 133 130 127" fill="none" stroke="#33231A" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="96" cy="98" rx="9" ry="11" fill="#2B1B12"/><circle cx="99" cy="94" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="144" cy="98" rx="9" ry="11" fill="#2B1B12"/><circle cx="147" cy="94" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="82" cy="117" rx="8" ry="5" fill="#E8906B" opacity="0.7"/>
+  <ellipse cx="158" cy="117" rx="8" ry="5" fill="#E8906B" opacity="0.7"/>
+  <!-- terminal -->
+  <rect x="36" y="138" width="168" height="80" rx="12" fill="#1C2733" stroke="#46586B" stroke-width="3"/>
+  <circle cx="52" cy="151" r="3.6" fill="#FF6B5E"/><circle cx="64" cy="151" r="3.6" fill="#FFC043"/><circle cx="76" cy="151" r="3.6" fill="#3DD68C"/>
+  <path d="M54 169 l10 10 M64 169 l-10 10" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 174 H128" stroke="#5B6B7C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 197 l6 6 l10 -12" fill="none" stroke="#3DD68C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 197 H160" stroke="#3DD68C" stroke-width="6" stroke-linecap="round"/>
+  <!-- patas -->
+  <g fill="#F7E2C6" stroke="#C99B72" stroke-width="2.5"><ellipse cx="99" cy="141" rx="13" ry="10"/><ellipse cx="141" cy="141" rx="13" ry="10"/></g>
+  <path d="M95 142 v7 M103 142 v7 M137 142 v7 M145 142 v7" stroke="#C99B72" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
