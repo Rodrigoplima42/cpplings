@@ -1,0 +1,5 @@
+Compare esta linha com a do exercício anterior.
+~
+O compilador não conhece "cout" sozinho. Falta o sobrenome.
+~
+Troque cout por std::cout.

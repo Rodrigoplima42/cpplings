@@ -1,0 +1,5 @@
+De onde o compilador tiraria o tipo de quantidade nessa primeira linha?
+~
+Com auto, o valor precisa estar na mesma linha da declaração.
+~
+Junte as duas: auto quantidade = 3;

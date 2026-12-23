@@ -1,0 +1,5 @@
+Do jeito que está, guardar é uma função solta, que não sabe o que é total.
+~
+Diga a qual classe o método pertence.
+~
+A linha certa é: void Cofrinho::guardar(int valor) {

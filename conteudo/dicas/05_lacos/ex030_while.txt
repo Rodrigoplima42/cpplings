@@ -1,0 +1,5 @@
+contagem vale 3 para sempre.
+~
+A cada volta, contagem precisa diminuir.
+~
+Dentro do while, depois de imprimir, escreva: contagem--;

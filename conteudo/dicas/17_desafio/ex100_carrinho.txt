@@ -1,0 +1,7 @@
+Resolva um TODO por vez e salve. A linha marcada com ✗ mostra qual deles falta.
+~
+TODO 1: return preco * quantidade; TODO 2: um for sobre itens, somando item.subtotal() em soma.
+~
+TODO 3: if (item.quantidade < 1) { throw std::invalid_argument("quantidade inválida"); }
+~
+TODO 4: outro for sobre itens, com if (item.subtotal() > valor) { nomes.push_back(item.nome); }

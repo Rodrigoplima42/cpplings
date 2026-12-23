@@ -1,0 +1,5 @@
+Conte os valores entre chaves.
+~
+O tamanho declarado é menor do que a quantidade de valores.
+~
+Troque o 3 por 4: std::array<int, 4>

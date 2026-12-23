@@ -1,0 +1,5 @@
+A lambda usa uma variável que não é dela.
+~
+Diga entre os colchetes qual variável ela deve levar.
+~
+Comece a lambda com [minimo] no lugar de [].

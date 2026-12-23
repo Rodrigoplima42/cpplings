@@ -1,0 +1,5 @@
+Guardar em um double não adianta: a conta já foi feita antes, entre dois inteiros.
+~
+Converta pontos ou partidas para double dentro da conta.
+~
+A conta certa é: static_cast<double>(pontos) / partidas

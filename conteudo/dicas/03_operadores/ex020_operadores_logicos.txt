@@ -1,0 +1,5 @@
+A pessoa entrou sem ingresso.
+~
+O operador usado aceita que só uma das condições seja verdadeira.
+~
+Troque || por &&.

@@ -1,0 +1,5 @@
+O vector tem 3 itens, nas posições 0, 1 e 2.
+~
+Nenhuma das duas posições usadas está certa. Diminua cada uma em 1.
+~
+Use cores[0] e cores[cores.size() - 1].

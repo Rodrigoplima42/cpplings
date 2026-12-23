@@ -1,0 +1,5 @@
+O programa devolve a memória e só depois tenta ler o que estava nela.
+~
+O delete vem depois do último uso.
+~
+Inverta as duas linhas.

@@ -1,0 +1,5 @@
+São duas contas separadas, que por acaso começaram com o mesmo valor.
+~
+Bruno precisa receber uma cópia do ponteiro de Ana.
+~
+A linha certa é: std::shared_ptr<int> bruno = ana;

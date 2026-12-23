@@ -1,0 +1,5 @@
+Um char usa um tipo de aspas, e um texto usa outro.
+~
+"g" é um texto. Você precisa de um único caractere.
+~
+A linha certa é: palavra[0] = 'g';

@@ -1,0 +1,5 @@
+"gato" tem 4 letras, nas posições 0, 1, 2 e 3.
+~
+Nenhuma das duas posições usadas está certa. Diminua cada uma em 1.
+~
+Use palavra[0] e palavra[palavra.size() - 1].

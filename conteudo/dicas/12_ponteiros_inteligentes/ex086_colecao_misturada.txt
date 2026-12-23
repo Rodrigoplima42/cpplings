@@ -1,0 +1,5 @@
+Os animais perderam a identidade ao entrar na lista.
+~
+Faça de sitio um std::vector<std::unique_ptr<Animal>> e use std::make_unique<Pato>() e std::make_unique<Porco>() nos push_back.
+~
+O for também muda, porque agora cada item é um ponteiro: for (const auto& animal : sitio) e, dentro dele, animal->som()

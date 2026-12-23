@@ -1,0 +1,5 @@
+A conta é feita da esquerda para a direita, e começa com dois textos entre aspas.
+~
+Se o primeiro for um std::string, todo o resto funciona.
+~
+Comece com: std::string("Ana") + " " + sobrenome

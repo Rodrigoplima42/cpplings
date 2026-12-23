@@ -1,0 +1,5 @@
+Cada robô tem o seu próprio contador, e nenhum deles é "o contador da classe".
+~
+Declare criados como um atributo da classe.
+~
+A linha certa é: inline static int criados = 0;

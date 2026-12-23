@@ -1,0 +1,5 @@
+Quadrado herdou uma promessa de Forma e ainda não a cumpriu.
+~
+Escreva o método area em Quadrado, com a mesma assinatura e override no fim.
+~
+int area() const override { return lado * lado; }

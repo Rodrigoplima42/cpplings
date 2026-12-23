@@ -1,0 +1,5 @@
+O construtor pede memória com new[], e ninguém devolve.
+~
+Escreva um destrutor, que usa delete[] em paginas.
+~
+~Caderno() { delete[] paginas; }

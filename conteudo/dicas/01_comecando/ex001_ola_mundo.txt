@@ -1,0 +1,5 @@
+Compare o fim da linha do std::cout com o fim de uma frase em português. O que falta?
+~
+Em C++, toda instrução termina com ponto e vírgula.
+~
+A linha certa é: std::cout << "Olá, mundo!\n";

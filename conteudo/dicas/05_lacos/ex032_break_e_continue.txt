@@ -1,0 +1,5 @@
+O laço acabou no 3, quando deveria só pulá-lo.
+~
+Os dois comandos estão trocados.
+~
+Use continue quando i for 3 e break quando i for 6.

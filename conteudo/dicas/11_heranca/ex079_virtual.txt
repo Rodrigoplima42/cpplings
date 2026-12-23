@@ -1,0 +1,5 @@
+ouvir recebeu um pato, mas usou o som genérico de Animal.
+~
+O método som precisa ser marcado na classe mãe.
+~
+Em Animal: virtual std::string som() const {

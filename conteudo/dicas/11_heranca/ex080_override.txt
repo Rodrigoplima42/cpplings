@@ -1,0 +1,5 @@
+Compare as duas declarações de som, a da mãe e a da filha.
+~
+A versão do Porco não prometeu deixar o objeto como está.
+~
+Em Porco: std::string som() const override {

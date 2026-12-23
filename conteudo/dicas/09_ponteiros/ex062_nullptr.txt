@@ -1,0 +1,5 @@
+Na segunda chamada, a função tenta ler um valor que não existe.
+~
+Antes de usar *ponteiro, compare o ponteiro com nullptr.
+~
+No começo da função: if (ponteiro == nullptr) { return 0; }

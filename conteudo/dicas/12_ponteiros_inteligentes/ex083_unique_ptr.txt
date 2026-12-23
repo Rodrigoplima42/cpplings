@@ -1,0 +1,5 @@
+Um unique_ptr não aceita um ponteiro comum com =.
+~
+Crie o objeto com std::make_unique, passando o tipo entre < > e o 25 entre parênteses.
+~
+std::unique_ptr<Sensor> sensor = std::make_unique<Sensor>(25);

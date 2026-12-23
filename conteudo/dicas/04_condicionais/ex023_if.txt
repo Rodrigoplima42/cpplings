@@ -1,0 +1,5 @@
+Falta algo em volta da condição.
+~
+Em C++, a condição do if fica entre parênteses.
+~
+A linha certa é: if (temperatura > 30) {

@@ -1,0 +1,5 @@
+Começando de 0 e diminuindo, n nunca vai ser igual a 1.
+~
+O caso que para precisa valer também para o 0.
+~
+Troque a condição por: n <= 1

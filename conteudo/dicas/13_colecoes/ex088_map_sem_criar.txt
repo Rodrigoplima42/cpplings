@@ -1,0 +1,5 @@
+A pergunta colocou "manga" no estoque, com zero unidades.
+~
+Use contains, que só olha.
+~
+A linha certa é: bool tem_manga = estoque.contains("manga");

@@ -1,0 +1,5 @@
+O que a função devolve quando a não é maior que b?
+~
+Falta um return para quando o if não acontece.
+~
+Depois do if, escreva: return b;

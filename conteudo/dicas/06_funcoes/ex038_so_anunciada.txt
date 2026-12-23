@@ -1,0 +1,5 @@
+"undefined reference" quer dizer: a função foi anunciada, mas ninguém a escreveu.
+~
+Escreva triplo de novo depois do main, desta vez com um corpo entre chaves.
+~
+int triplo(int numero) { return numero * 3; }

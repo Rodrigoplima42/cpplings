@@ -1,0 +1,5 @@
+Que conta o C++ faz primeiro aqui?
+~
+A soma precisa acontecer antes da divisão.
+~
+A conta certa é: (8.0 + 6.0) / 2

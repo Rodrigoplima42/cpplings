@@ -1,0 +1,5 @@
+Quanto vale pontos antes da soma?
+~
+Dê um valor inicial a pontos na mesma linha em que ela é criada.
+~
+A linha certa é: int pontos = 0;

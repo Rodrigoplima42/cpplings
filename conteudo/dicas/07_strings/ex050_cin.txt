@@ -1,0 +1,5 @@
+O compilador diz que não existe esse operador para o cin.
+~
+Os valores saem do cin e entram nas variáveis. Para que lado as setas deveriam apontar?
+~
+A linha certa é: std::cin >> nome >> idade;

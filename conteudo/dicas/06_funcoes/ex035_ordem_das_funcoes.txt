@@ -1,0 +1,5 @@
+O código das duas funções está certo. O problema é a ordem delas.
+~
+saudar precisa aparecer antes de ser usada.
+~
+Mova a função saudar inteira para cima do main. Outra saída é só anunciá-la antes do main, com a linha: void saudar();

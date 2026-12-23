@@ -1,0 +1,5 @@
+São dois erros, um em cada linha.
+~
+Veja que aspas o char usa. E o bool só conhece duas palavras, em inglês.
+~
+Use 'A' com aspas simples e true.

@@ -1,0 +1,5 @@
+Os dois símbolos estão aí, mas fora do lugar.
+~
+Primeiro vem a pergunta, com ?. Os dois pontos separam as respostas.
+~
+A linha certa é: std::string grupo = idade >= 18 ? "adulto" : "menor";

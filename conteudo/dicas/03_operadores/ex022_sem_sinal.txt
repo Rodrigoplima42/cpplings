@@ -1,0 +1,5 @@
+30 menos 50 deu mais de 4 bilhões.
+~
+O tipo dessas variáveis não sabe guardar -20.
+~
+Troque unsigned int por int nas duas linhas.

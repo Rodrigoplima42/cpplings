@@ -1,0 +1,5 @@
+Faltou a última volta.
+~
+Quando i vale 5, a condição i < 5 é falsa.
+~
+Troque < por <=.

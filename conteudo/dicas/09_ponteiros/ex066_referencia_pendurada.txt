@@ -1,0 +1,5 @@
+cartao deixa de existir assim que a função termina.
+~
+O tipo de retorno não pode ser uma referência.
+~
+Tire o & do tipo de retorno: std::string montar_cartao(...)

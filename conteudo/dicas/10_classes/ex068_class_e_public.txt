@@ -1,0 +1,5 @@
+O main está tentando usar coisas privadas da Lampada.
+~
+Tudo o que o main usa precisa vir depois de public:
+~
+Escreva public: logo depois de class Lampada {

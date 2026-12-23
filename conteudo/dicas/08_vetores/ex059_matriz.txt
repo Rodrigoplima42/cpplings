@@ -1,0 +1,5 @@
+O programa tentou acessar a linha 2, que não existe.
+~
+Os dois índices estão trocados.
+~
+A linha certa é: soma += tabela[linha][coluna];

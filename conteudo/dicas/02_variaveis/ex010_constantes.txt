@@ -1,0 +1,5 @@
+Não dá para corrigir o valor de uma constante depois.
+~
+Ponha o valor certo já na criação.
+~
+Fique com uma linha só: const double PI = 3.14159;

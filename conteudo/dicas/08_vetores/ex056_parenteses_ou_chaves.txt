@@ -1,0 +1,5 @@
+O vector ficou com dois itens: um 4 e um 0.
+~
+Você quer dizer "quatro itens valendo zero".
+~
+A linha certa é: std::vector<int> placar(4, 0);

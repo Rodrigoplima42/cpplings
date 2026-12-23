@@ -1,0 +1,5 @@
+Quanto dá zero vezes qualquer coisa?
+~
+O valor inicial de uma soma é 0. O de uma multiplicação é outro.
+~
+Comece com: int produto = 1;

@@ -1,0 +1,5 @@
+95 também é maior que 70, então o C++ nem chega a olhar a segunda condição.
+~
+Teste primeiro a condição mais exigente.
+~
+Inverta a ordem: primeiro nota >= 90 com 'A', depois nota >= 70 com 'B'.

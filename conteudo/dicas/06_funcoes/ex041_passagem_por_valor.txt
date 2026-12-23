@@ -1,0 +1,5 @@
+A função dobrou a cópia, e pontos continuou igual.
+~
+O parâmetro precisa ser uma referência.
+~
+A linha certa é: void dobrar(int& numero) {

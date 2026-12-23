@@ -1,0 +1,5 @@
+Na segunda chamada, ninguém disse qual é a saudação.
+~
+Dê um valor padrão ao parâmetro saudacao.
+~
+No parâmetro: std::string saudacao = "Olá"

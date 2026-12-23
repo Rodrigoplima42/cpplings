@@ -1,0 +1,5 @@
+São dois erros: o ponteiro precisa de um endereço, e o 80 precisa ir para onde ele aponta.
+~
+O & pega o endereço de uma variável. O * chega ao valor que está no endereço.
+~
+int* ponteiro = &vida; e depois *ponteiro = 80;

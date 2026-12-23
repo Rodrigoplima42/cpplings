@@ -1,0 +1,5 @@
+O resultado foi 0, que nem está na lista.
+~
+Comece com um valor que esteja na lista.
+~
+A linha certa é: int maior = temperaturas[0];

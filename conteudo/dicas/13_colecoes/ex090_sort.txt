@@ -1,0 +1,5 @@
+std::sort não recebe a lista, e sim dois pontos dela.
+~
+Passe o começo e o fim de notas.
+~
+A linha certa é: std::sort(notas.begin(), notas.end());

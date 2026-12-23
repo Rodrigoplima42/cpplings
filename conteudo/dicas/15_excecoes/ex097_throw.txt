@@ -1,0 +1,5 @@
+Hoje, dá para sacar qualquer valor.
+~
+Confira o valor antes de mexer no saldo e, se for alto demais, use throw.
+~
+Antes do saldo -= valor: if (valor > saldo) { throw std::invalid_argument("saldo insuficiente"); }

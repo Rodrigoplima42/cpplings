@@ -1,0 +1,5 @@
+O main passa um texto e um número, mas Filme ainda não sabe recebê-los.
+~
+O construtor se chama Filme e recebe um std::string e um int. Dentro dele, guarde os dois nos atributos.
+~
+Filme(std::string t, int m) { titulo = t; minutos = m; }

@@ -1,0 +1,5 @@
+senha chegou a 6, mas proxima ficou com o valor de antes.
+~
+O ++ precisa somar antes de entregar o valor.
+~
+A linha certa é: int proxima = ++senha;

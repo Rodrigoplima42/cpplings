@@ -1,0 +1,5 @@
+A exceção saiu da função, passou pelo main e derrubou o programa.
+~
+Ponha o return dentro de um try e escreva o catch logo depois.
+~
+try { return lista.at(posicao); } catch (const std::out_of_range& erro) { return -1; }

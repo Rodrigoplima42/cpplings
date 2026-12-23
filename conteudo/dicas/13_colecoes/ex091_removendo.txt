@@ -1,0 +1,5 @@
+O 4 escapou porque foi parar na posição do 2, e o laço já tinha passado por ela.
+~
+Só avance i quando nada for removido.
+~
+Tire o i++ do for, deixando for (int i = 0; i < numeros.size();) e escreva-o em um else.

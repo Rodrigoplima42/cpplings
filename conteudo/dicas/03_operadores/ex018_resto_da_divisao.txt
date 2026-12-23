@@ -1,0 +1,5 @@
+10 / 2 é 5. Não é essa a conta que interessa.
+~
+Você quer o resto da divisão, e não o resultado dela.
+~
+Troque / por %.

@@ -1,0 +1,5 @@
+Só o primeiro nome foi lido.
+~
+Troque a leitura com >> pela função que lê a linha inteira.
+~
+A linha certa é: std::getline(std::cin, nome);

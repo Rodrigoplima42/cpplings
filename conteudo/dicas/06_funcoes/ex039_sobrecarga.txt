@@ -1,0 +1,5 @@
+Só existe uma area, e ela recebe um valor.
+~
+Escreva uma segunda função com o mesmo nome e dois parâmetros int.
+~
+int area(int largura, int altura) { return largura * altura; }

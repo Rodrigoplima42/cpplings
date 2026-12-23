@@ -1,0 +1,5 @@
+Na linha do teste, total já não existe mais.
+~
+Declare total antes de abrir as chaves de dentro.
+~
+Antes das chaves: int total = 0; dentro delas: total = 40 + 2; (sem o int).

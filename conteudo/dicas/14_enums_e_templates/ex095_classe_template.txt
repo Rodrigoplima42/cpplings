@@ -1,0 +1,5 @@
+Caixa<int> só faz sentido se Caixa for um molde.
+~
+Escreva template <typename T> antes da classe.
+~
+Depois, troque por T os três int de dentro da classe: o do construtor, o de abrir e o de conteudo.

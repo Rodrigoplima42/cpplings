@@ -1,0 +1,5 @@
+push_back quer dizer "ponha no fim", e um set decide a ordem sozinho.
+~
+O método do set para acrescentar tem outro nome.
+~
+A linha certa é: unicos.insert(numero);

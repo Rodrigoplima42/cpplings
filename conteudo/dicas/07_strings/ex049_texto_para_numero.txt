@@ -1,0 +1,5 @@
+O C++ não converte texto em número por conta própria.
+~
+Use uma das funções da lista ali em cima.
+~
+A linha certa é: int idade = std::stoi(digitado);

@@ -1,0 +1,5 @@
+O parâmetro tem nome, mas falta outra coisa.
+~
+Que tipo de valor o main passa para dobro?
+~
+A linha certa é: int dobro(int numero) {

@@ -1,0 +1,5 @@
+A cada fruta, a contagem volta para 1.
+~
+Some 1 ao valor que já está lá. Na primeira vez, ele é zero.
+~
+A linha certa é: contagem[fruta]++;

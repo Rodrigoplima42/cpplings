@@ -1,0 +1,5 @@
+As duas frases saíram grudadas. Compare o fim das duas linhas.
+~
+Falta pular de linha depois do 20.
+~
+A linha certa é: std::cout << "Idade: " << 20 << "\n";

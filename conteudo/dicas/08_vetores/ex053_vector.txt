@@ -1,0 +1,5 @@
+Os colchetes acessam uma posição que já existe. Eles não criam posições novas.
+~
+Para acrescentar no fim, use push_back.
+~
+notas.push_back(7); e depois notas.push_back(9);

@@ -1,0 +1,5 @@
+ponteiro não é um texto: é o endereço de um.
+~
+Troque o ponto pelo atalho que passa pelo ponteiro.
+~
+Use: ponteiro->size()

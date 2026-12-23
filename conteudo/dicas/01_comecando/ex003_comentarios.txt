@@ -1,0 +1,5 @@
+Uma das linhas dentro do main é um texto em português, e não código.
+~
+Transforme essa linha em comentário, como as do topo do arquivo.
+~
+Comece a linha com //

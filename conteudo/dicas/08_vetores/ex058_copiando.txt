@@ -1,0 +1,5 @@
+O 4 foi parar no original também.
+~
+copia não é uma cópia: é uma referência.
+~
+Tire o & da declaração de copia.

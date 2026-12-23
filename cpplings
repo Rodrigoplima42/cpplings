@@ -1,0 +1,41 @@
+#!/bin/sh
+raiz=$(cd "$(dirname "$0")" && pwd)
+cache="$raiz/.cache"
+
+if ! command -v g++ >/dev/null 2>&1; then
+    echo "Não encontrei o comando 'g++'. Instale o GCC 13 ou mais novo." >&2
+    exit 1
+fi
+
+versao=$(g++ -dumpversion | cut -d. -f1)
+if [ "$versao" -lt 13 ]; then
+    echo "O cpplings precisa do GCC 13 ou mais novo (o seu é o $versao)." >&2
+    exit 1
+fi
+
+compilar() {
+    rm -rf "$cache"
+    mkdir -p "$cache/obj" || return 1
+    processos=""
+    for fonte in "$raiz"/src/*.cpp; do
+        g++ -std=c++20 -O1 -Wall -Wextra -c "$fonte" -o "$cache/obj/$(basename "$fonte" .cpp).o" &
+        processos="$processos $!"
+    done
+    g++ -std=c++20 -O1 -Wall -Wextra -fno-pie -c "$raiz/lib/vigia.cpp" -o "$cache/vigia.o" &
+    processos="$processos $!"
+    for processo in $processos; do
+        wait "$processo" || return 1
+    done
+    g++ "$cache"/obj/*.o -o "$cache/cpplings"
+}
+
+# Na primeira vez, e de novo sempre que o código do próprio cpplings mudar.
+if [ ! -x "$cache/cpplings" ] || [ -n "$(find "$raiz/src" "$raiz/lib" -newer "$cache/cpplings")" ]; then
+    echo "Preparando o cpplings..." >&2
+    if ! compilar; then
+        echo "Não consegui compilar o cpplings." >&2
+        exit 1
+    fi
+fi
+
+CPPLINGS_RAIZ="$raiz" exec "$cache/cpplings" "$@"

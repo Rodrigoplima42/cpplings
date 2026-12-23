@@ -1,0 +1,5 @@
+O programa compila, mas os centavos sumiram.
+~
+O tipo de preco não consegue guardar casas decimais.
+~
+Troque int por double.

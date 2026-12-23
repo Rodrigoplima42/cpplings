@@ -1,0 +1,5 @@
+O main está certo. O problema é o que falta antes dele.
+~
+O std::cout só existe depois que você inclui a parte da biblioteca onde ele mora.
+~
+Escreva antes do main: #include <iostream>

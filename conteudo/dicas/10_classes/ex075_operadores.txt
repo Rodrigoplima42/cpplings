@@ -1,0 +1,5 @@
+O C++ sabe somar números, mas não sabe o que é somar dois Ponto.
+~
+Escreva uma função chamada operator+ que receba dois Ponto e devolva um novo.
+~
+Ponto operator+(const Ponto& a, const Ponto& b) { return Ponto{a.x + b.x, a.y + b.y}; }

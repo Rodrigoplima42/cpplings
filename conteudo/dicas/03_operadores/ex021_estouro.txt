@@ -1,0 +1,5 @@
+Cada parcela cabe em um int, mas a soma das duas não.
+~
+Se pelo menos uma das parcelas for long long, a conta toda é feita em long long.
+~
+Troque o int de janeiro (e o de fevereiro, para combinar) por long long.

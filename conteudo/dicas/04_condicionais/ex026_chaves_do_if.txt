@@ -1,0 +1,5 @@
+A linha comprou = true; parece estar dentro do if, mas não está.
+~
+Um bloco com mais de uma instrução precisa de chaves.
+~
+Abra { depois da condição e feche } depois de comprou = true;

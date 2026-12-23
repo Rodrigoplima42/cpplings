@@ -1,0 +1,5 @@
+O delete só sabe que tem um Recurso nas mãos.
+~
+Marque o destrutor da mãe, como você fez com os métodos.
+~
+Em Recurso: virtual ~Recurso() {}

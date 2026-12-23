@@ -1,0 +1,5 @@
+numero é const: não dá para mudá-lo no corpo do construtor.
+~
+Dê o valor na lista de inicialização, depois de dois pontos.
+~
+O construtor certo é: Quarto(int n) : numero(n) {}

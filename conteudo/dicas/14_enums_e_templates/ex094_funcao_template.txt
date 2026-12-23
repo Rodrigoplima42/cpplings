@@ -1,0 +1,5 @@
+A conta a > b funciona com muitos tipos. Só a assinatura é que prende a função ao int.
+~
+Escreva template <typename T> na linha de cima e troque cada int da assinatura por T.
+~
+template <typename T> e, na linha seguinte, T maior(T a, T b) {

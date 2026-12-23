@@ -1,0 +1,5 @@
+As chaves impediram que você perdesse o .75.
+~
+Qual tipo guarda um número com casas decimais?
+~
+A linha certa é: double altura{1.75};

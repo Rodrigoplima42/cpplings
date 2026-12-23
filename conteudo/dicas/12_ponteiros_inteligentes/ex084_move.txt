@@ -1,0 +1,5 @@
+O = tentaria copiar, e aí o mesmo objeto teria dois donos.
+~
+Diga ao C++ que ana está abrindo mão do objeto.
+~
+A linha certa é: std::unique_ptr<int> bruno = std::move(ana);

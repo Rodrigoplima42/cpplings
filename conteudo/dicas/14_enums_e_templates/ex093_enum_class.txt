@@ -1,0 +1,5 @@
+O sinal tem três cores, e o switch só trata duas.
+~
+Falta um case. O main mostra o que ele deve devolver.
+~
+case Sinal::Amarelo: return "atenção";

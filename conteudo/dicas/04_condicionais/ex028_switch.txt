@@ -1,0 +1,5 @@
+O switch entrou no case 6, mas não parou por lá.
+~
+Falta dizer onde cada case termina.
+~
+Escreva break; no fim do case 6 e no fim do case 7.

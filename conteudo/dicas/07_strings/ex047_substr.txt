@@ -1,0 +1,5 @@
+O pedaço começa no lugar certo, mas é comprido demais.
+~
+Quantos caracteres tem o mês?
+~
+A linha certa é: std::string mes = data.substr(3, 2);

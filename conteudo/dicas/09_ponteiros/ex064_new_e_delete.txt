@@ -1,0 +1,5 @@
+A verificação passou, mas a memória pedida com new nunca foi devolvida.
+~
+Cada new precisa de um delete, depois do último uso.
+~
+Na última linha do main, escreva: delete numero;

@@ -1,0 +1,5 @@
+Não use o resultado de find direto como verdadeiro ou falso.
+~
+Compare o resultado com o valor especial que significa "não achei".
+~
+frase.find("gato") != std::string::npos (e o mesmo para "cachorro")

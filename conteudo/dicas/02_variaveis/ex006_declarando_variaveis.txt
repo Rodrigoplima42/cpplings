@@ -1,0 +1,5 @@
+O C++ não sabe o que são idade e nome, porque ninguém os declarou.
+~
+Para declarar, escreva o tipo antes do nome: tipo nome = valor;
+~
+Use int para idade e std::string para nome.

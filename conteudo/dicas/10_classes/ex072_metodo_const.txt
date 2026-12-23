@@ -1,0 +1,5 @@
+dobro_da_area prometeu não mudar o terreno, mas area não fez a mesma promessa.
+~
+Falta uma palavra na declaração de area, entre os parênteses e a chave.
+~
+A linha certa é: int area() const {

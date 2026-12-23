@@ -1,0 +1,5 @@
+8,2 bilhões cabem em um int?
+~
+Troque o tipo por um que guarda números maiores.
+~
+A linha certa é: long long populacao = 8'200'000'000;

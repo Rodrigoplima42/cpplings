@@ -1,0 +1,5 @@
+Animal só pode ser construído com um nome, e Gato não está passando nenhum.
+~
+Chame o construtor de Animal na lista de inicialização do Gato.
+~
+A linha certa é: Gato() : Animal("Mimi") {}

@@ -1,0 +1,5 @@
+Com numero valendo 0, o while nem chega a entrar.
+~
+Troque por um do while, que faz a primeira volta sem perguntar.
+~
+Comece com do { e termine com } while (numero > 0); sem esquecer o ponto e vírgula.

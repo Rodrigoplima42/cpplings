@@ -1,0 +1,5 @@
+A segunda busca não achou ninguém, e o * tentou pegar um valor que não existe.
+~
+Use value_or, que tem uma resposta para quando está vazio.
+~
+std::string segundo = buscar_aluno(2).value_or("ninguém");

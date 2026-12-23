@@ -1,0 +1,5 @@
+Saiu um quadrado, mas a primeira linha deveria ter só um asterisco.
+~
+A quantidade de asteriscos é igual ao número da linha.
+~
+A condição do laço de dentro é: coluna <= linha

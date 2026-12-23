@@ -1,0 +1,5 @@
+Do jeito que está, a segunda linha tenta criar outra variável com o mesmo nome.
+~
+Na segunda linha você quer mudar um valor, e não declarar.
+~
+Tire o int da segunda linha.

@@ -1,0 +1,5 @@
+Falta um único caractere, no fim do struct.
+~
+A definição de um struct termina com ponto e vírgula.
+~
+Troque } por }; no fim de Livro.

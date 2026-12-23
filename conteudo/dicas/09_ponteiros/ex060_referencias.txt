@@ -1,0 +1,5 @@
+Uma referência não pode nascer sem dono.
+~
+Diga de quem ela é apelido na mesma linha da declaração.
+~
+Junte as duas: int& apelido = pontos;

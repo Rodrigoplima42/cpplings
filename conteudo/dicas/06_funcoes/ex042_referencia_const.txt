@@ -1,0 +1,5 @@
+contar_a não muda o texto. Falta prometer isso.
+~
+Acrescente uma palavra antes do tipo do parâmetro.
+~
+A linha certa é: int contar_a(const std::string& texto) {

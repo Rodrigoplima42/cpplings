@@ -1,0 +1,5 @@
+A soma perdeu as casas decimais pelo caminho.
+~
+0 é um int, então a conta toda foi feita com inteiros.
+~
+Troque o 0 por 0.0.

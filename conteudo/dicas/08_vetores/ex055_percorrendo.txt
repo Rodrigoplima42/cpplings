@@ -1,0 +1,5 @@
+O laço dobrou as cópias e jogou todas fora.
+~
+Que símbolo transforma uma cópia em referência?
+~
+A linha certa é: for (int& preco : precos) {

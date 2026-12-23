@@ -1,0 +1,5 @@
+Cachorro herdou respirar, mas guardou só para si.
+~
+Falta uma palavra entre os dois pontos e Animal.
+~
+A linha certa é: class Cachorro : public Animal {
