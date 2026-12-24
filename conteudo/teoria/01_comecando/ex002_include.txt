@@ -1,0 +1,24 @@
+O que o #include faz
+
+A linha que começa com # não é uma instrução. É um pedido ao
+pré-processador, que passa pelo arquivo antes do compilador: ele abre outro
+arquivo e cola o conteúdo ali. Por isso ela fica no topo, e não leva ponto e
+vírgula.
+
+Cada parte da biblioteca mora em um arquivo:
+
+    #include <string>   // textos
+    #include <cmath>    // contas
+
+    std::sqrt(81.0)   // 9
+
+Os sinais < > procuram na biblioteca do sistema. Com aspas, como em
+"teste.hpp", ele procura primeiro perto do seu código.
+
+A main é por onde tudo começa. O int na frente dela é um número entregue ao
+sistema no fim. Se você não disser nada, é 0, que quer dizer "deu tudo
+certo".
+
+Onde se erra: às vezes o programa funciona sem o #include certo, porque
+outro arquivo o trouxe junto. Em outro computador, pode não funcionar.
+Inclua sempre o que você usa.

@@ -1,0 +1,25 @@
+Palavra ou linha
+
+O >> foi feito para valores separados por espaço. Em um nome completo, um
+endereço ou uma frase, o espaço faz parte do valor. O getline lê tudo até a
+quebra de linha, que ele tira da fila e joga fora.
+
+    std::istringstream fila("café com leite\npão");
+    std::string pedido;
+    std::getline(fila, pedido);
+    pedido   // "café com leite"
+
+Um terceiro argumento troca a quebra de linha por outro separador, e aí ele
+serve para dividir um texto em pedaços:
+
+    std::istringstream itens("sal,óleo,arroz");
+    std::string item;
+    while (std::getline(itens, item, ',')) {
+        std::cout << "[" << item << "]";
+    }
+
+    // [sal][óleo][arroz]
+
+Onde se erra: um >> seguido de um getline. O >> deixa a quebra de linha na
+fila. O getline a encontra logo de cara e devolve um texto vazio. Para pular
+o que sobrou, leia antes com std::cin >> std::ws.

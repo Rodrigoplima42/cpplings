@@ -37,6 +37,7 @@ private:
 std::string verde(const std::string& s);
 std::string vermelho(const std::string& s);
 std::string amarelo(const std::string& s);
+std::string magenta(const std::string& s);
 std::string ciano(const std::string& s);
 std::string negrito(const std::string& s);
 std::string apagado(const std::string& s);

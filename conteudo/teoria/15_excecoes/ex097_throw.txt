@@ -1,0 +1,26 @@
+Recusar cedo
+
+Uma função que recebe um valor impossível tem poucas saídas: fingir que deu
+certo, devolver um código que ninguém confere, ou lançar. Uma exceção não é
+ignorada sem querer.
+
+    double raiz(double x) {
+        if (x < 0) {
+            throw std::invalid_argument("raiz de número negativo");
+        }
+        return std::sqrt(x);
+    }
+
+    raiz(49)   // 7
+    raiz(-1)   // std::invalid_argument
+
+A conferência vem antes de tudo. Assim, quando a exceção sai, nada foi
+mudado pela metade.
+
+O tipo ajuda a contar o problema. std::invalid_argument é um valor que não
+serve, e std::out_of_range, uma posição que não existe. O std::runtime_error
+cobre o que falha por motivos de fora, como um arquivo que sumiu.
+
+Onde se erra: usar exceção para o que é normal. Não achar um item em uma
+busca não é um desastre, e um optional diz isso melhor. Lance quando a
+função não tem como cumprir o que prometeu.

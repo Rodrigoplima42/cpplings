@@ -1,0 +1,29 @@
+O anúncio e o corpo
+
+Em programas grandes, separar os dois é o normal. A classe, só com os
+anúncios, fica em um .hpp curto e fácil de ler. Os corpos ficam em um .cpp.
+Quem usa a classe só precisa do primeiro.
+
+    class Termometro {
+    public:
+        void subir(int graus);
+        int ler() const;
+
+    private:
+        int atual = 20;
+    };
+
+    void Termometro::subir(int graus) { atual += graus; }
+    int Termometro::ler() const { return atual; }
+
+    Termometro t;
+    t.subir(5);
+    t.ler()   // 25
+
+O nome da classe na frente diz "isto é de lá". A partir dele, o corpo
+enxerga os atributos, como se estivesse dentro da classe. A assinatura
+precisa ser igual nos dois lugares, inclusive o const.
+
+Onde se erra: sem o nome da classe, nasce uma função solta, que não tem nada
+a ver com ela. O erro aparece no atributo, que essa função não conhece, e
+não na linha que está incompleta.

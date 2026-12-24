@@ -1,0 +1,26 @@
+O valor que não atrapalha
+
+Um acumulador precisa nascer fora do laço, para sobreviver às voltas. Se
+nascesse dentro, começaria de novo a cada uma.
+
+    int soma = 0;
+    for (int n = 1; n <= 100; n++) {
+        soma += n;
+    }
+    soma   // 5050
+
+Textos também se acumulam, a partir do vazio:
+
+    std::string barra;
+    for (int i = 0; i < 4; i++) {
+        barra += "#";
+    }
+    barra   // "####"
+
+Nos dois casos, o começo é o valor que não muda nada naquela conta: somar 0
+a um número deixa o número igual, e juntar um texto vazio também. Cada
+operação tem o seu.
+
+Onde se erra: copiar o começo de um laço para outro que faz uma conta
+diferente. O primeiro valor contamina todos os seguintes. Se o resultado
+saiu zero e não deveria, olhe primeiro para o começo.

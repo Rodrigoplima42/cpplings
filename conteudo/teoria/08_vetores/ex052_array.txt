@@ -1,0 +1,23 @@
+O tamanho faz parte do tipo
+
+std::array<int, 3> e std::array<int, 4> são tipos diferentes, como int e
+double. O tamanho precisa ser conhecido na hora de compilar. Em troca, os
+valores ficam lado a lado na própria variável, sem pedir memória a ninguém.
+
+    std::array<int, 3> rgb = {255, 128, 0};
+    rgb.size()    // 3
+    sizeof(rgb)   // 12
+
+São três int de 4 bytes, e nada mais.
+
+Valores de menos são aceitos, e os que faltam viram zero:
+
+    std::array<int, 5> placar = {9};
+    placar[4]   // 0
+
+Ele serve para o que nunca muda de quantidade: os dias da semana, as casas
+de um tabuleiro, as três cores de um pixel.
+
+Onde se erra: confundir a quantidade com a última posição, que é sempre uma
+a menos. Você também vai encontrar a forma antiga, do C, int v[3]. Ela
+funciona, mas esquece o próprio tamanho quando é passada para uma função.

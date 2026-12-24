@@ -1,0 +1,21 @@
+Do texto ao programa
+
+O processador não entende C++. Quem traduz é o compilador, o g++: ele lê o
+arquivo inteiro, confere tudo e cria um programa que a máquina roda direto.
+Se algo estiver errado, nada é criado, e nada roda.
+
+    std::cout << "sol\n"; std::cout << "mar\n";
+
+    // sol
+    // mar
+
+As quebras de linha do seu código não contam para ele. Duas instruções cabem
+na mesma linha, como aqui, e uma instrução longa pode ocupar várias. Quem
+marca o fim de cada uma é a pontuação.
+
+O cpplings compila e roda por você a cada vez que você salva. O compilador
+fala em inglês, mas a tecla d explica em português o erro que apareceu.
+
+Onde se erra: procurar o engano só no símbolo que a mensagem cita. Em
+"expected X before Y", o Y está certo. Ele só chegou cedo demais, e é antes
+dele que falta alguma coisa.

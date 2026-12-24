@@ -1,0 +1,21 @@
+Da chave que abre à que fecha
+
+Escopo é o trecho em que um nome vale. Começa onde a variável é declarada e
+acaba na chave que fecha o bloco. Nesse ponto, a memória dela é devolvida.
+
+Isso é mais que organização. Muito do C++ se apoia na certeza de que tudo
+some naquela chave, na hora exata. É assim que os arquivos se fecham e que a
+memória se limpa sozinha, como você verá nas classes.
+
+    int andar = 1;
+    {
+        int andar = 2;
+        andar++;
+    }
+    andar   // 1
+
+Um bloco enxerga o que está em volta dele, mas não o contrário. E pode criar
+uma variável com um nome já usado, que esconde a de fora enquanto ele durar.
+
+Onde se erra: fazer isso sem querer. Um tipo a mais dentro do bloco cria
+outra variável, e a de fora continua intacta.

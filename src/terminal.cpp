@@ -72,6 +72,7 @@ void Terminal::limpar() const {
 std::string verde(const std::string& s) { return cor("32", s); }
 std::string vermelho(const std::string& s) { return cor("31", s); }
 std::string amarelo(const std::string& s) { return cor("33", s); }
+std::string magenta(const std::string& s) { return cor("35", s); }
 std::string ciano(const std::string& s) { return cor("36", s); }
 std::string negrito(const std::string& s) { return cor("1", s); }
 std::string apagado(const std::string& s) { return cor("2", s); }

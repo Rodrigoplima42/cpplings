@@ -1,6 +1,7 @@
 #include "tela.hpp"
 
 #include "explicador.hpp"
+#include "realce.hpp"
 #include "terminal.hpp"
 #include "texto.hpp"
 
@@ -121,6 +122,16 @@ void dicas(const Exercicio& e, const Resultado& r, int quantas) {
     for (int i = 0; i < std::min(quantas, static_cast<int>(todas.size())); i++) {
         std::cout << amarelo(negrito(std::format("Dica {} de {}", i + 1, todas.size()))) << '\n'
                   << texto::recuar(todas[i]) << '\n';
+    }
+}
+
+void teoria(const Exercicio& e) {
+    const auto linhas = e.teoria();
+    if (linhas.empty()) return;
+    std::cout << amarelo(negrito("Teoria: " + linhas.front())) << '\n';
+    for (std::size_t i = 1; i < linhas.size(); i++) {
+        bool codigo = linhas[i].starts_with("    ");
+        std::cout << (linhas[i].empty() ? "" : "  ") << (codigo ? colorir(linhas[i]) : linhas[i]) << '\n';
     }
 }
 

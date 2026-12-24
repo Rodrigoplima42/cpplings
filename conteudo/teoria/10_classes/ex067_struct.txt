@@ -1,0 +1,28 @@
+A planta e as casas
+
+Um struct descreve um tipo novo. Ele não cria nada: é a planta, e cada
+variável desse tipo é uma casa, com os próprios valores.
+
+    struct Musica {
+        std::string nome;
+        int segundos = 0;
+    };
+
+    Musica a{"Asa Branca", 180};
+    Musica b = a;
+    b.segundos = 200;
+    a.segundos   // 180
+
+As chaves preenchem os atributos na ordem em que foram escritos. E o = copia
+todos, um por um.
+
+Os números ganham um valor inicial na própria definição, como o 0 acima. Sem
+ele, quem esquecesse de preencher receberia lixo.
+
+A definição é como uma declaração qualquer, e por isso leva um fim. O corpo
+de uma função não leva.
+
+Onde se erra: esperar que dois deles já saibam se comparar. O C++ copia
+sozinho, mas não compara, até você dizer como:
+
+    a == b;   // não compila

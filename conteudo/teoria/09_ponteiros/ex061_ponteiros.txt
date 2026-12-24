@@ -1,0 +1,25 @@
+O endereço e o que está nele
+
+A memória é como uma rua comprida, com cada byte numerado. Um ponteiro é uma
+variável que guarda um desses números. Ele ocupa 8 bytes, aponte para o que
+apontar.
+
+    int a = 5;
+    int b = 9;
+    int* p = &a;
+    *p          // 5
+    p = &b;
+    *p          // 9
+    sizeof(p)   // 8
+
+Há sempre duas coisas em jogo. p é o endereço, e mudar p é apontar para
+outro lugar. *p é o valor que está lá.
+
+Ao contrário da referência, um ponteiro pode trocar de alvo, e pode não ter
+nenhum.
+
+O * muda de sentido conforme o lugar. Em int* p, ele faz parte do tipo. Em
+*p, é uma ordem: vá até lá.
+
+Onde se erra: criar dois de uma vez. int* p, q; cria um ponteiro e um int
+comum, porque o * vale só para o primeiro. Declare um por linha.

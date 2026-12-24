@@ -1,0 +1,26 @@
+Um para todos
+
+Um atributo comum existe dentro de cada objeto. Um static existe uma vez só,
+fora de todos, e a classe apenas lhe dá o sobrenome. Ele já existe antes
+mesmo do primeiro objeto.
+
+    class Bilhete {
+    public:
+        inline static int proximo = 100;
+        int numero = proximo++;
+    };
+
+    Bilhete a;
+    Bilhete b;
+    b.numero           // 101
+    Bilhete::proximo   // 102
+
+Um método também pode ser static. Ele é chamado pela classe, sem objeto
+nenhum, e por isso não enxerga os atributos comuns.
+
+O inline está ali porque, antes do C++17, era preciso repetir a declaração
+em um arquivo .cpp. Com ele, uma linha basta.
+
+Onde se erra: usar static só para alcançar um valor de qualquer lugar. O que
+todo mundo pode mudar, ninguém sabe quem mudou. Reserve para o que é mesmo
+da classe toda, como um contador ou um limite.

@@ -1,0 +1,27 @@
+Um dono que sabe limpar
+
+O unique_ptr é um objeto comum, que fica na pilha e guarda um ponteiro.
+Quando ele some, na chave que fecha, o destrutor dele faz o delete.
+
+    {
+        auto n = std::make_unique<int>(8);
+        std::cout << *n + 1;
+    }
+
+    // 9
+
+    sizeof(std::unique_ptr<int>)   // 8
+
+Nada vazou, e ninguém escreveu delete. Ele ocupa os mesmos 8 bytes de um
+ponteiro comum, e a comodidade sai quase de graça.
+
+O make_unique pede a memória e já entrega o dono, sem um instante em que ela
+fique solta. Entre < > vai o tipo, e entre parênteses, os argumentos do
+construtor.
+
+O = com um ponteiro comum é recusado de propósito. Seria fácil demais dar
+dois donos ao mesmo objeto sem notar.
+
+Onde se erra: usar um ponteiro onde não precisa. Se uma variável comum
+resolve, fique com ela. O unique_ptr é para o que precisa durar mais que o
+bloco, ou para guardar uma filha pelo tipo da mãe.

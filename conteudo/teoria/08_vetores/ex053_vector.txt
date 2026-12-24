@@ -1,0 +1,22 @@
+Como um vector cresce
+
+O vector guarda os itens lado a lado em um bloco de memória. Quando o bloco
+enche, ele pede outro bem maior, em geral o dobro, e muda todo mundo para
+lá. Quanto mais ele cresce, mais raras são as mudanças.
+
+    std::vector<std::string> fila;
+    fila.push_back("Ana");
+    fila.push_back("Bia");
+    fila.size()   // 2
+    fila[1]       // "Bia"
+
+O tipo entre < > é o dos itens, e é um só para todos.
+
+O size() conta os itens que existem. O espaço já reservado é a capacity(), e
+ele não conta: escrever ali com colchetes é mexer em um item que ainda não
+nasceu.
+
+Se você já sabe os valores, dê todos na criação, entre chaves.
+
+Onde se erra: esperar que os colchetes criem o item, como acontece em outras
+linguagens. Em um vector, eles só alcançam o que já está lá.

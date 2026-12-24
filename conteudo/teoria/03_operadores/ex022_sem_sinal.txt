@@ -1,0 +1,22 @@
+O número que dá a volta
+
+Um unsigned não tem sinal, e usa todos os bits para o número. Ele vai mais
+longe para cima, até uns 4 bilhões, mas o chão é o zero.
+
+Passar do limite aqui não é indefinido, como no int. A conta dá a volta,
+como um relógio que passa das 12:
+
+    unsigned int x = 0;
+    x - 1   // 4294967295
+
+O detalhe que pega muita gente: em uma conta com os dois tipos, é o int que
+vira unsigned.
+
+    unsigned int itens = 3;
+    itens - 5 > 0   // true
+
+O size() dos textos e das listas também é sem sinal. Por isso, size() - 1 de
+uma lista vazia dá um número enorme.
+
+Onde se erra: usar unsigned para dizer "isto nunca é negativo". Ele não
+impede a conta errada, só a esconde atrás de um número gigante.

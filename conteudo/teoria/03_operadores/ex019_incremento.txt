@@ -1,0 +1,20 @@
+Um passo a mais
+
+Somar 1 é tão comum que ganhou um operador, e foi dele que saiu o nome da
+linguagem: C++ é o C com um passo a mais.
+
+Sozinhos em uma linha, os dois jeitos fazem o mesmo. A diferença só aparece
+quando alguém usa o valor da expressão, e vale também para o --:
+
+    int a = 10;
+    int b = a--;
+    b   // 10
+    a   // 9
+
+O a-- precisa guardar o valor antigo em algum lugar para poder entregá-lo.
+Com um int, isso não custa nada. Com tipos maiores, pode custar, e é por
+isso que muita gente escreve ++i por hábito.
+
+Onde se erra: mexer na mesma variável duas vezes em uma conta só, como em
+a++ + a++. A linguagem não define o resultado, e cada compilador pode dar
+um. Mude a variável em uma linha só dela.

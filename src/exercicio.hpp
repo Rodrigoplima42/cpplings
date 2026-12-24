@@ -6,8 +6,8 @@
 #include <vector>
 
 /**
- * Um exercício do curso. O original, a solução e as dicas ficam em conteudo/ e nunca mudam;
- * o aluno edita a cópia que está em exercicios/.
+ * Um exercício do curso. O original, a solução, as dicas e a teoria ficam em conteudo/ e nunca
+ * mudam; o aluno edita a cópia que está em exercicios/.
  */
 struct Exercicio {
     std::filesystem::path raiz;
@@ -26,6 +26,9 @@ struct Exercicio {
 
     /** Dicas da mais leve para a mais direta, separadas por uma linha com "~". */
     std::vector<std::string> dicas() const;
+
+    /** O que está por trás do exercício. A primeira linha é o título. Vazia se não houver. */
+    std::vector<std::string> teoria() const;
 
     /** A entrada e a saída ficam nos comentários do cabeçalho, para o aluno também poder ver. */
     std::optional<std::string> entrada() const;

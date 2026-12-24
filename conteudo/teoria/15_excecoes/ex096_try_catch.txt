@@ -1,0 +1,26 @@
+O erro que sobe
+
+Uma exceção interrompe a função na hora e sobe por quem a chamou, até achar
+um catch que a aceite. No caminho, os destrutores rodam, então nada vaza. Se
+ninguém a aceitar, o programa acaba.
+
+    int lido = 0;
+    try {
+        lido = std::stoi("doze");
+        lido = 99;
+    } catch (const std::invalid_argument& erro) {
+        lido = -2;
+    }
+    lido   // -2
+
+O 99 nunca foi guardado. O bloco para no ponto em que deu errado e não
+volta.
+
+Os tipos formam uma família. As exceções da biblioteca descendem de
+std::exception, e um catch da mãe aceita todas as filhas. Por isso, com
+vários catch, os mais específicos vêm primeiro. O método what() conta o
+motivo em texto.
+
+Onde se erra: um catch vazio, só para o programa não cair. O problema
+continua, e agora ninguém fica sabendo. Trate o que você sabe resolver e
+deixe o resto subir.

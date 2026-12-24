@@ -1,0 +1,24 @@
+Uma função que leva bagagem
+
+Uma lambda é um objeto pequeno que pode ser chamado. Os colchetes são a
+bagagem: as variáveis de fora que ela guarda dentro de si.
+
+    int taxa = 10;
+    auto copia = [taxa](int x) { return x + taxa; };
+    auto apelido = [&taxa](int x) { return x + taxa; };
+    taxa = 50;
+    copia(1)     // 11
+    apelido(1)   // 51
+
+A primeira guardou o valor do momento em que foi criada. A segunda olha a
+variável de verdade, e vê as mudanças.
+
+Existem também [=] e [&], que levam tudo o que for usado. Dizer os nomes
+deixa claro do que ela depende.
+
+Só o compilador sabe o tipo de uma lambda, e por isso ela é guardada com
+auto.
+
+Onde se erra: uma lambda com & que dura mais que a variável. Se ela for
+guardada para rodar depois, vai olhar para um lugar que já sumiu. Nesse
+caso, leve uma cópia.

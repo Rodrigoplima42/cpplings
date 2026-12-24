@@ -1,0 +1,20 @@
+Um cano até a tela
+
+Pense no std::cout como um cano que vai até a tela. Cada << empurra mais um
+valor para dentro, na ordem, e nada é posto entre eles: nem espaço, nem
+quebra de linha.
+
+    std::cout << 1 << 2 << 3;       // 123
+    std::cout << 1 << " e " << 2;   // 1 e 2
+
+A barra invertida avisa que o próximo caractere é especial. \n pula de
+linha, \t é uma tabulação, \" é uma aspa dentro do texto, e \\ é a própria
+barra.
+
+    std::cout << "disse \"oi\"";    // disse "oi"
+
+Existe também o std::endl, que pula de linha e ainda esvazia o cano na hora.
+Repetido milhares de vezes, isso custa tempo, então o \n basta quase sempre.
+
+Onde se erra: achar que o fim da instrução pula a linha. Para o cano, tanto
+faz se os valores vieram de um std::cout ou de dez.

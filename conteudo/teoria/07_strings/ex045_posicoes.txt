@@ -1,0 +1,25 @@
+Uma fila de bytes
+
+A posição conta a distância até o começo. A primeira letra está a zero
+passos dele, e por isso a contagem parte do 0. Em um texto de 5 letras, ela
+vai até o 4.
+
+    std::string cor = "verde";
+    cor[2]       // 'r'
+    cor[4]       // 'e'
+    cor.size()   // 5
+
+O size() conta bytes, e não letras. Em UTF-8, o formato mais comum hoje, uma
+letra com acento ocupa 2:
+
+    std::string fruta = "maçã";
+    fruta.size()   // 6
+
+Os colchetes não conferem se a posição existe. O at confere, e lança uma
+exceção:
+
+    cor.at(9)   // std::out_of_range
+
+Onde se erra: usar o próprio tamanho como posição. Em um std::string, ali
+existe um zero escondido, que marca o fim. Nada quebra: você só recebe um
+caractere invisível e não entende por quê.

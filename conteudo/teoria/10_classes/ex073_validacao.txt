@@ -1,0 +1,30 @@
+Regras que ninguém pula
+
+Uma boa classe garante que certas coisas são sempre verdade: um mês vai de 1
+a 12, uma nota não passa de 10. Com os atributos privados, só os métodos
+mexem neles, e basta conferir ali.
+
+    class Volume {
+    public:
+        void mudar(int novo) {
+            nivel = std::clamp(novo, 0, 100);
+        }
+        int ver() const { return nivel; }
+
+    private:
+        int nivel = 50;
+    };
+
+    Volume v;
+    v.mudar(250);
+    v.ver()   // 100
+
+O std::clamp, de <algorithm>, prende um valor entre dois limites.
+
+Diante de um valor ruim, há três saídas: ignorar, ajustar, como aqui, ou
+lançar uma exceção. Ignorar em silêncio é a mais arriscada, porque quem
+chamou acha que deu certo.
+
+Onde se erra: criar um método de ver e um de mudar para cada atributo, sem
+regra nenhuma. Aí o private não protege nada, e um struct simples seria mais
+honesto.

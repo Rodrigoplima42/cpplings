@@ -1,0 +1,22 @@
+Dois tipos de texto
+
+O texto entre aspas não é um std::string. É um bloco de letras na memória,
+herdado do C, sem método nenhum. O std::string é um tipo da biblioteca, que
+cresce, soma e sabe o próprio tamanho.
+
+    std::string a = "boa";
+    a + " noite"        // "boa noite"
+    a + '!'             // "boa!"
+    a + " " + "tarde"   // "boa tarde"
+
+Basta um dos lados ser std::string para o + funcionar, e o resultado também
+é um. Como a conta vai da esquerda para a direita, quem importa é o começo
+da fila.
+
+Onde se erra: somar um número a um texto entre aspas. Isso compila e não faz
+o que parece. Ele anda dentro do bloco:
+
+    std::string surpresa = "abcdef" + 2;
+    surpresa   // "cdef"
+
+Para juntar um número, transforme-o antes com std::to_string.

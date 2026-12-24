@@ -1,0 +1,26 @@
+Cópia ou apelido
+
+Uma referência é um apelido para uma variável que já existe. Não é uma
+cópia. Tudo o que você faz com o apelido acontece com a variável de verdade.
+
+    void trocar(int& a, int& b) {
+        int guardado = a;
+        a = b;
+        b = guardado;
+    }
+
+    int x = 1;
+    int y = 2;
+    trocar(x, y);
+    x   // 2
+    y   // 1
+
+Sem o &, a função trocaria duas cópias, e nada aconteceria do lado de fora.
+Em Java e em Python, uma função como essa nem teria como existir.
+
+Quem decide é a assinatura da função, e vale para qualquer tipo, de um int a
+uma lista enorme.
+
+Onde se erra: esquecer que a chamada não mostra nada. Quem lê trocar(x, y)
+não vê que x vai mudar. Por isso, quando basta um resultado, prefira
+devolvê-lo com return.

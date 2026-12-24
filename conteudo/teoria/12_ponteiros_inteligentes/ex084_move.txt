@@ -1,0 +1,23 @@
+Mudar de dono
+
+Se um unique_ptr pudesse ser copiado, dois donos fariam delete no mesmo
+objeto. Por isso a cópia é proibida, e sobra a mudança: o novo recebe, e o
+antigo fica vazio.
+
+O std::move não move nada sozinho. Ele só dá uma permissão: "pode levar, não
+vou mais usar". Quem leva é o outro lado, ao receber o valor.
+
+    std::vector<int> a = {1, 2, 3};
+    std::vector<int> b = std::move(a);
+    b.size()   // 3
+    a.size()   // 0
+
+O vector também ganha com isso. Em vez de copiar os itens, ele entrega o
+bloco inteiro. Mudar 3 itens ou 3 milhões custa o mesmo.
+
+Ao devolver uma variável com return, não é preciso escrever nada: a mudança
+já é automática.
+
+Onde se erra: usar o antigo depois da mudança. Um unique_ptr movido vale
+nullptr, e um * nele derruba o programa. Trate o que foi movido como algo
+que acabou.

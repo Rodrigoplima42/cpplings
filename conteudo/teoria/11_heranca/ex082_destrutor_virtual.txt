@@ -1,0 +1,27 @@
+Qual destrutor é chamado
+
+Por um ponteiro para a mãe, o C++ olha o tipo escrito e chama o destrutor da
+mãe. O da filha fica de fora, e o que ela pegou não é devolvido. Para o
+padrão, isso é comportamento indefinido.
+
+Com virtual, a limpeza começa pela filha e sobe até a mãe:
+
+    class Mae {
+    public:
+        virtual ~Mae() { std::cout << "mãe"; }
+    };
+
+    class Filha : public Mae {
+    public:
+        ~Filha() { std::cout << "filha, "; }
+    };
+
+    Mae* p = new Filha();
+    delete p;   // filha, mãe
+
+Quem cuida disso é a classe mãe, porque só ela sabe que terá filhas. Muitas
+vezes o corpo fica vazio, e o que importa é a palavra na frente.
+
+Onde se erra: achar que só importa se a filha escreveu um destrutor. Se ela
+tiver um texto ou uma lista entre os atributos, eles também precisam ser
+limpos.

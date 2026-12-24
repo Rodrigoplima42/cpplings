@@ -14,6 +14,9 @@ void resultado(const Resultado& r);
 
 /** O botão de dica: explica o erro atual e mostra as primeiras dicas do exercício. */
 void dicas(const Exercicio& e, const Resultado& r, int quantas);
+
+/** O botão de teoria: o que está por trás do exercício, sem entregar a resposta. */
+void teoria(const Exercicio& e);
 void solucao(const Exercicio& e);
 
 /** Uma linha por tópico, para caber na tela. */

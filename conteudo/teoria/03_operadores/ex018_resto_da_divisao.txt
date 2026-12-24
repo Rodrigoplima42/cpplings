@@ -1,0 +1,24 @@
+O que sobra
+
+O % divide e entrega só a sobra. Ele aparece sempre que algo dá voltas ou se
+separa em grupos.
+
+    135 % 60        // 15
+    (23 + 4) % 24   // 3
+    1984 % 10       // 4
+
+O primeiro são os minutos que sobram depois de tirar as horas cheias de 135
+minutos. O segundo é um relógio: 4 horas depois das 23h são 3h. O terceiro é
+o último algarismo.
+
+Se a sobra é zero, a divisão é exata. É assim que se descobre se um número é
+múltiplo de outro.
+
+Ele só aceita inteiros. Com double, use std::fmod, de <cmath>.
+
+Onde se erra: com negativos, a sobra tem o sinal do primeiro número.
+
+    -7 % 3   // -1
+
+Por isso, testar se a sobra por 2 é igual a 1 falha com os ímpares
+negativos. Teste se ela é diferente de zero.

@@ -1,0 +1,24 @@
+Olhar pode mudar
+
+Os colchetes de um map devolvem uma referência, para você poder escrever no
+valor. Só que uma referência precisa apontar para algo. Se a chave não
+existe, o map cria uma, com o valor zerado, e devolve essa.
+
+    std::map<char, int> pontos = {{'a', 5}};
+    pontos['z']     // 0
+    pontos.size()   // 2
+
+Só olhar já fez a lista crescer. O at não cria nada: ele lança uma exceção
+se a chave faltar.
+
+    pontos.at('q')   // std::out_of_range
+
+É também por isso que um map const não aceita colchetes. Eles poderiam
+mudá-lo:
+
+    const std::map<char, int> fixo = {{'a', 1}};
+    fixo['a'];   // não compila
+
+Onde se erra: usar para perguntar o que é ótimo para contar. Criar com zero
+é o que faz um contador funcionar sem preparo nenhum. Em uma pergunta, o
+mesmo recurso deixa lixo para trás.

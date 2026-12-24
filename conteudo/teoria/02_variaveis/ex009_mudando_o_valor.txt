@@ -1,0 +1,23 @@
+Declarar e atribuir
+
+São dois atos diferentes. Declarar cria a variável, com tipo e nome, e
+acontece uma vez. Atribuir troca o que está guardado nela, quantas vezes
+você quiser.
+
+    int nivel = 1;
+    nivel = 2;
+    nivel = nivel + 5;
+    nivel   // 7
+
+O = não é o da matemática. É uma ordem: calcule o que está à direita e
+guarde à esquerda. Por isso nivel = nivel + 5 faz sentido. Ele lê o valor
+antigo, soma, e só então guarda.
+
+Para esse caso existe um atalho, que vale também com -, * e /:
+
+    nivel += 5;
+    nivel   // 12
+
+Onde se erra: repetir o tipo na hora de mudar. O compilador entende que você
+quer outra variável com o mesmo nome. "Redeclaration" é ele avisando que
+esse nome já tem dono.

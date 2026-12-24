@@ -1,0 +1,28 @@
+Montando as peças
+
+Um programa maior não tem ideias novas. Ele tem as mesmas, uma apoiada na
+outra. O truque é resolver uma peça de cada vez e conferir antes de seguir.
+
+Cada parte tem um papel. O struct cuida de um item e das contas dele. A
+classe cuida do conjunto e das regras para entrar nele. Se cada conta mora
+em um lugar só, a classe pede o resultado ao item, em vez de refazer a
+conta.
+
+    struct Aula {
+        int minutos = 0;
+        double horas() const { return minutos / 60.0; }
+    };
+
+    std::vector<Aula> semana = {{90}, {30}};
+    double maior = semana[0].horas();
+    for (const Aula& aula : semana) {
+        maior = std::max(maior, aula.horas());
+    }
+    maior   // 1.5
+
+Depois daqui, o melhor exercício é um programa seu. O site cppreference.com
+tem a biblioteca inteira, e ler e gravar arquivos, com <fstream>, é um bom
+próximo assunto.
+
+Onde se erra: escrever tudo e só então compilar. Vinte erros de uma vez
+assustam. Faça um pedaço pequeno funcionar, e depois o próximo.

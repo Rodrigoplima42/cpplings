@@ -1,0 +1,21 @@
+Contando os donos
+
+O shared_ptr guarda um contador ao lado do objeto. Cada cópia soma um, e
+cada dono que some tira um. Quando chega a zero, o objeto é apagado.
+
+    auto livro = std::make_shared<std::string>("Vidas Secas");
+    livro.use_count()   // 1
+    auto leitor = livro;
+    livro.use_count()   // 2
+    leitor.reset();
+    livro.use_count()   // 1
+
+Cada make_shared cria um objeto novo, com o próprio contador, mesmo que os
+valores sejam iguais. Dois iguais não são o mesmo.
+
+O contador custa um pouco, e a posse fica espalhada. Comece com unique_ptr,
+e passe para o shared_ptr só quando não der para dizer quem é o dono.
+
+Onde se erra: dois objetos que se guardam um ao outro com shared_ptr. Cada
+um segura o outro, nenhum contador chega a zero, e a memória vaza. Para um
+dos lados existe o std::weak_ptr, que aponta sem ser dono.

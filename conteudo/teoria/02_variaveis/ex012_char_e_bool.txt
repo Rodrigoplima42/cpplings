@@ -1,0 +1,23 @@
+Uma letra é um número
+
+Por baixo, um char é um número pequeno, de 1 byte. Uma tabela combina qual
+número é qual letra: 'A' é 65, 'B' é 66, e assim por diante. Por isso dá
+para fazer conta com letras:
+
+    char letra = 'C';
+    letra + 1                      // 68
+    static_cast<char>(letra + 1)   // 'D'
+
+As aspas mudam tudo. 'x' é uma letra só. "x" é um texto, e todo texto entre
+aspas duplas leva um zero escondido no fim, que marca onde ele acaba.
+
+    sizeof('x')   // 1
+    sizeof("x")   // 2
+
+O bool também vira número. Na tela, o std::cout mostra 1 ou 0, a não ser que
+você mande um std::boolalpha antes.
+
+    std::cout << (3 > 2);   // 1
+
+Onde se erra: pôr uma letra com acento em um char. Um ã ocupa 2 bytes, e ali
+só cabe 1.

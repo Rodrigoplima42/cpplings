@@ -1,0 +1,23 @@
+Um = que dá um valor
+
+Em C++, guardar um valor também é uma expressão, e ela vale o que foi
+guardado. É por isso que isto funciona:
+
+    int a = 1;
+    int b = 2;
+    a = b = 5;
+    a + b   // 10
+
+E é por isso que um = dentro de um if não é erro para a linguagem. O valor é
+guardado, e o if olha para ele: zero é falso, o resto é verdadeiro. Além de
+decidir errado, o programa estraga a variável.
+
+O g++ desconfia e sugere pôr parênteses em volta. Para quem trocou o sinal,
+essa sugestão atrapalha: os parênteses são o jeito de dizer "foi de
+propósito".
+
+Onde se erra: seguir a sugestão só para calar o aviso. Uma defesa melhor é
+marcar com const o que não vai mudar:
+
+    const int senha = 1234;
+    if (senha = 0) {}   // não compila

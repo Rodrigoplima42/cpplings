@@ -1,0 +1,23 @@
+Contagem ou conteúdo
+
+O vector tem um construtor que recebe a quantidade e outro que recebe uma
+lista de itens. Parênteses chamam o primeiro. Chaves, sempre que podem ser
+lidas como uma lista, chamam o segundo.
+
+    std::vector<int>(3).size()   // 3
+    std::vector<int>{3}.size()   // 1
+
+O primeiro tem três zeros. O segundo tem um item, que vale 3.
+
+A confusão só existe quando os itens são números. Em um vector de textos, um
+número não pode ser item, e então as chaves voltam a significar quantidade:
+
+    std::vector<std::string> v{3, "oi"};
+    v.size()   // 3
+
+O std::string também sabe repetir, com a quantidade na frente:
+
+    std::string(5, '=')   // "====="
+
+Onde se erra: trocar a ordem. Primeiro vem quantos, depois o quê. Quando os
+dois são int, o compilador não percebe a troca.

@@ -1,0 +1,28 @@
+A fachada e os bastidores
+
+A parte pública é o que a classe oferece. A privada é como ela faz por
+dentro. Quem usa só depende da fachada, e os bastidores podem mudar sem
+quebrar nada do lado de fora.
+
+    class Contador {
+    public:
+        void somar() { total++; }
+        int valor() const { return total; }
+
+    private:
+        int total = 0;
+    };
+
+    Contador c;
+    c.somar();
+    c.valor()      // 1
+    c.total = 9;   // não compila
+
+Cada uma dessas palavras vale dali para baixo, até a próxima. O costume é
+deixar a parte pública em cima, porque é ela que os outros vêm ler.
+
+Em geral, usa-se struct para dados simples, com tudo à vista, e class quando
+há regras a proteger.
+
+Onde se erra: tornar tudo público só para o erro sumir. Antes, pergunte se
+quem está de fora precisa mesmo daquilo. Às vezes o que falta é um método.

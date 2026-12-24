@@ -1,0 +1,21 @@
+De cima para baixo, uma vez
+
+O C++ lê o arquivo de cima para baixo. Ao chegar a uma chamada, ele já
+precisa saber que a função existe, o que recebe e o que devolve. O que está
+mais abaixo ainda não existe para ele. A regra vem do C, de uma época em que
+a memória dos computadores era curta para reler tudo.
+
+    void tocar() {
+        std::cout << "trim";
+    }
+
+    tocar();   // trim
+
+O nome sozinho não chama a função. São os parênteses que fazem isso, mesmo
+vazios.
+
+Dar nome a um pedaço de código evita repetição e, mais importante, explica.
+Quem lê tocar() entende sem precisar ver o que há dentro.
+
+Onde se erra: escrever uma função dentro da outra. Em C++, elas ficam lado a
+lado no arquivo, e nunca dentro da main.

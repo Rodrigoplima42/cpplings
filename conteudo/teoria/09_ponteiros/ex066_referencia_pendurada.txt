@@ -1,0 +1,25 @@
+O que a função leva embora
+
+Quando uma função termina, o espaço dela na pilha é liberado, e a próxima
+chamada escreve por cima. Uma referência para uma variável dali aponta para
+um lugar que já é de outra função.
+
+Devolver o valor em si é seguro e barato. O compilador costuma construir o
+resultado direto no lugar em que ele vai ficar, sem cópia nenhuma:
+
+    std::vector<int> contar(int ate) {
+        std::vector<int> v;
+        for (int i = 1; i <= ate; i++) {
+            v.push_back(i);
+        }
+        return v;
+    }
+
+    contar(4)   // {1, 2, 3, 4}
+
+Devolver uma referência faz sentido quando o alvo sobrevive à função, como
+algo que já chegou por referência.
+
+Onde se erra: devolver uma referência para um parâmetro que chegou por
+cópia. Ele também é uma variável da função, e some junto com ela. O g++
+avisa nos casos simples, mas nem sempre consegue enxergar.

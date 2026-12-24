@@ -1,0 +1,21 @@
+Onde começa e quanto pegar
+
+Há dois jeitos de pedir um pedaço: dizer onde começa e onde acaba, ou onde
+começa e quanto pegar. O C++ usa o segundo. Java e Python usam o primeiro, e
+quem vem de lá costuma tropeçar aqui.
+
+    std::string hora = "08:45:30";
+    hora.substr(6, 2)    // "30"
+    hora.substr(3)       // "45:30"
+    hora.substr(3, 99)   // "45:30"
+
+Sem o segundo número, vai até o fim. Com um número grande demais, também:
+ele pega o que houver. Já a posição do começo precisa existir:
+
+    hora.substr(20)   // std::out_of_range
+
+O resultado é um texto novo, e o original fica como estava.
+
+Onde se erra: usar números fixos em um texto que varia. Se a hora vier como
+"8:45", todas as posições mudam. Nesse caso, primeiro é preciso achar o
+separador, que é o assunto do próximo.

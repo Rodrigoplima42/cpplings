@@ -1,0 +1,25 @@
+Um molde para funções
+
+O compilador não usa o molde direto. Quando você chama com int, ele copia o
+molde, troca o T e compila essa versão. Com um texto, faz outra. Cada uma é
+tão rápida quanto se tivesse sido escrita à mão.
+
+    template <typename T>
+    T triplo(T x) {
+        return x + x + x;
+    }
+
+    triplo(5)                   // 15
+    triplo(0.5)                 // 1.5
+    triplo(std::string("ha"))   // "hahaha"
+
+Qualquer tipo serve, desde que aceite o que o corpo faz. Aqui, basta saber
+somar.
+
+O T é descoberto pelos argumentos. Se eles discordam, como um int e um
+double para o mesmo T, o compilador não escolhe. Dá para dizer qual é, entre
+< >: triplo<double>(5).
+
+Onde se erra: assustar-se com a mensagem. Um erro em template vem comprido,
+porque mostra o caminho todo até a biblioteca. Procure a linha que fala do
+seu arquivo.

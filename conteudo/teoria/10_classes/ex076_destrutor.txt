@@ -1,0 +1,29 @@
+A limpeza tem hora marcada
+
+O destrutor roda em um momento exato: quando o objeto sai do escopo, na
+chave que fecha. Vale também se a função acabar antes, por um return ou uma
+exceção. Ninguém precisa lembrar de chamá-lo.
+
+    class Porta {
+    public:
+        Porta() { std::cout << "abre, "; }
+        ~Porta() { std::cout << "fecha"; }
+    };
+
+    {
+        Porta p;
+        std::cout << "entra, ";
+    }
+
+    // abre, entra, fecha
+
+Esta é talvez a ideia mais importante do C++: amarrar um recurso à vida de
+um objeto. O nome dela é feio, RAII, mas é assim que funcionam o vector, o
+string, os arquivos e os ponteiros inteligentes.
+
+Vários objetos são destruídos na ordem inversa da criação, como pratos
+empilhados.
+
+Onde se erra: misturar as formas. O que foi pedido com colchetes é devolvido
+com colchetes. Trocar uma pela outra é comportamento indefinido, mesmo
+quando parece funcionar.

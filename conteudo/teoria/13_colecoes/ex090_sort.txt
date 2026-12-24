@@ -1,0 +1,23 @@
+Um começo e um fim
+
+Um iterador é uma posição dentro de uma coleção. Ele se parece com um
+ponteiro: o * pega o item, e o ++ vai para o próximo. O begin() é o
+primeiro. O end() fica depois do último, e só marca onde parar.
+
+    std::vector<int> v = {5, 2, 9, 1};
+    *v.begin()                           // 5
+    std::sort(v.begin() + 1, v.end());
+    v                                    // {5, 1, 2, 9}
+
+Com um começo e um fim, dá para trabalhar em um pedaço só, como aqui. E os
+mesmos algoritmos servem para coleções diferentes.
+
+Um terceiro argumento muda a ordem: std::greater<int>() põe o maior na
+frente.
+
+O C++20 trouxe também versões que recebem a coleção inteira, dentro de
+std::ranges.
+
+Onde se erra: usar * no end(). Não há item nenhum ali, é a placa depois da
+última casa. E o sort precisa pular para qualquer posição, então não serve
+para um set, que aliás já está sempre em ordem.

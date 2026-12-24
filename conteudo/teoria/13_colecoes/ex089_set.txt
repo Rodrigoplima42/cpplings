@@ -1,0 +1,23 @@
+Só entra quem ainda não está
+
+Um set é como um map sem os valores: só as chaves, uma de cada, em ordem.
+Ele responde a uma pergunta, "isto está aqui?", e continua rápido com muitos
+itens.
+
+    std::set<std::string> convidados = {"Rui", "Ana"};
+    convidados.insert("Ana");
+    convidados.size()            // 2
+    convidados.contains("Rui")   // true
+    convidados                   // {"Ana", "Rui"}
+
+Pôr alguém que já está lá não é erro. Nada muda.
+
+Não há posições, então convidados[0] não existe. Para ver todos, use o for
+com dois-pontos, que passa por eles em ordem.
+
+Com um tipo seu, o set precisa saber quem vem antes. Ele usa o <, que você
+pode ensinar com um operator<.
+
+Onde se erra: tentar mudar um item que já está dentro. Eles são const,
+porque uma mudança bagunçaria a ordem. Tire o antigo com erase e ponha o
+novo.

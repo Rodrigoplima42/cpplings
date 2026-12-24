@@ -1,0 +1,22 @@
+Nomes no lugar de números
+
+Dá para representar os naipes com 0, 1, 2 e 3, mas nada impede alguém de
+usar 42. Um enum class cria um tipo com valores contados, e o compilador não
+aceita outra coisa.
+
+    enum class Naipe { Ouros, Copas, Espadas, Paus };
+
+    Naipe n = Naipe::Copas;
+    n == Naipe::Paus      // false
+    static_cast<int>(n)   // 1
+    Naipe m = 1;          // não compila
+
+Por dentro são números, a partir de 0, mas eles não se misturam com int
+sozinhos. O enum antigo, sem a palavra class, se mistura, e ainda espalha os
+nomes para fora do tipo.
+
+O switch combina com ele. Se um dia alguém criar um naipe novo, o g++ aponta
+todos os switch que ficaram incompletos.
+
+Onde se erra: pôr um default só para calar esse aviso. Ele aceita tudo,
+inclusive o que ainda nem foi criado, e você perde a ajuda.

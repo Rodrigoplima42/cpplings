@@ -1,0 +1,22 @@
+Algarismos não são um número
+
+O texto "42" são dois caracteres, o '4' e o '2'. O número 42 é outra coisa
+na memória. O C++ não converte um no outro sozinho, porque pode não dar
+certo: que número seria "abc"?
+
+    std::stoi("15") + 1        // 16
+    std::to_string(15) + "1"   // "151"
+    std::stoi("abc")           // std::invalid_argument
+
+O nome vem de "string to int". Ele lê até onde dá e ignora o resto, o que às
+vezes ajuda e às vezes esconde um erro:
+
+    std::stoi("10 reais")   // 10
+    std::stoi("3.99")       // 3
+
+Onde se erra: tratar um algarismo solto como número. Um char vale o código
+dele na tabela de letras, e não o que está desenhado. Como os algarismos são
+vizinhos nela, basta descontar o '0':
+
+    '7' + 0     // 55
+    '7' - '0'   // 7

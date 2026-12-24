@@ -1,0 +1,28 @@
+Um valor que pode faltar
+
+Devolver -1 para dizer "não achei" funciona até o dia em que -1 é uma
+resposta válida. O optional separa as duas coisas, e o próprio tipo avisa
+quem chama de que pode não vir nada.
+
+    std::optional<int> nota = 8;
+    std::optional<int> falta;
+    nota.has_value()    // true
+    falta.has_value()   // false
+    *nota + 1           // 9
+
+O std::nullopt é o vazio. Um valor comum também pode ser devolvido direto,
+porque é embrulhado sozinho.
+
+Dentro de um if, ele já responde se há algo:
+
+    if (nota) {
+        std::cout << "tirou " << *nota;
+    }
+
+    // tirou 8
+
+Onde se erra: usar * sem conferir. Com um vazio, é comportamento indefinido,
+como em um ponteiro nulo. Em um programa comum, pode vir lixo sem erro
+nenhum. O value() confere e lança uma exceção:
+
+    falta.value()   // std::bad_optional_access

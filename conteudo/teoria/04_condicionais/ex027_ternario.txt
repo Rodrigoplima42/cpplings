@@ -1,0 +1,22 @@
+Um if que dá um valor
+
+O if escolhe o que fazer. O ternário escolhe um valor, e por isso cabe no
+meio de uma conta ou de uma chamada.
+
+    int n = 1;
+    std::cout << n << (n == 1 ? " item" : " itens");   // 1 item
+
+Ele também faz algo que o if não consegue: dar o valor de um const que
+depende de uma condição.
+
+    const int frete = n > 3 ? 0 : 15;
+    frete   // 15
+
+O resultado tem um tipo só, seja qual for o lado escolhido. Com um int de um
+lado e um double do outro, os dois viram double.
+
+Leia o ? como uma pergunta e os dois-pontos como um "senão".
+
+Onde se erra: encaixar um ternário dentro do outro. Funciona, mas quase
+ninguém consegue ler. E, junto do <<, ele precisa de parênteses, porque o <<
+é mais forte que o ?.

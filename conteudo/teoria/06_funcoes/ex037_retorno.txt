@@ -1,0 +1,25 @@
+Entrega e acaba
+
+O return faz duas coisas: entrega o valor e encerra a função ali mesmo. O
+que vem depois dele não roda, e por isso muitas vezes o else é dispensável:
+
+    std::string situacao(int faltas) {
+        if (faltas > 10) {
+            return "reprovado";
+        }
+        if (faltas > 5) {
+            return "atenção";
+        }
+        return "ok";
+    }
+
+    situacao(7)   // "atenção"
+
+Cada if cuida de um caso e vai embora. Quem chega ao fim é o que sobrou.
+
+Imprimir não é devolver. O std::cout mostra na tela, e o valor se perde. O
+return entrega a quem chamou, que pode guardar, somar ou comparar.
+
+Onde se erra: chegar ao fim de uma função que prometeu um valor. É
+comportamento indefinido, e o g++ só avisa. A exceção é a main, que devolve
+0 sozinha.

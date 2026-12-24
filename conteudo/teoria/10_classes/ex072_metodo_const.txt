@@ -1,0 +1,27 @@
+O const no fim
+
+Todo método recebe, escondido, o endereço do objeto em que foi chamado. O
+const depois dos parênteses é sobre esse objeto: ali dentro, ele é só para
+leitura.
+
+    class Vela {
+    public:
+        int altura() const { return cm; }
+        void queimar() { cm--; }
+
+    private:
+        int cm = 10;
+    };
+
+    const Vela nova;
+    nova.altura()     // 10
+    nova.queimar();   // não compila
+
+O compilador não decide isso olhando o corpo. Um método que não muda nada,
+mas não diz isso na assinatura, é tratado como se mudasse.
+
+Quase todo objeto chega às funções por referência const, e ali só os métodos
+marcados podem ser usados. Por isso, marque desde o começo tudo o que só lê.
+
+Onde se erra: estranhar a mensagem. Em "discards qualifiers", o qualifier é
+o const. Ela diz que chamar aquele método seria jogar fora a promessa.

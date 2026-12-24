@@ -1,0 +1,30 @@
+O pedaço cortado
+
+Os itens de um vector têm todos o mesmo tamanho, o do tipo entre < >. Uma
+filha pode ser maior que a mãe. Ao entrar em um vector da mãe, só cabe a
+parte da mãe, e o resto é cortado. Isso se chama slicing, e acontece também
+em uma variável:
+
+    class Base {
+    public:
+        virtual ~Base() {}
+        virtual int id() const { return 1; }
+    };
+
+    class Filha : public Base {
+    public:
+        int id() const override { return 2; }
+    };
+
+    Filha f;
+    Base copia = f;
+    const Base& apelido = f;
+    copia.id()     // 1
+    apelido.id()   // 2
+
+Ponteiros não têm esse problema, porque todos ocupam o mesmo espaço, aponte
+cada um para o que apontar. Se forem unique_ptr, a lista vira dona de tudo e
+limpa sozinha.
+
+Onde se erra: percorrer essa lista copiando os itens. Um unique_ptr não pode
+ser copiado, então o for precisa de uma referência.

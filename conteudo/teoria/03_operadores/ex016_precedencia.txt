@@ -1,0 +1,23 @@
+Quem faz a conta primeiro
+
+Cada operador tem uma força, a precedência. Os mais fortes pegam os vizinhos
+antes: *, / e % vêm antes de + e -, que vêm antes das comparações, que vêm
+antes de &&, que vem antes de ||.
+
+    2 + 3 * 4    // 14
+    10 - 4 - 3   // 3
+    1 + 1 == 2   // true
+
+No empate, a conta vai da esquerda para a direita. Por isso 10 - 4 - 3 é (10
+- 4) - 3.
+
+O << também entra na fila. Ele é mais fraco que a soma, mas mais forte que
+as comparações:
+
+    std::cout << 2 + 3;     // 5
+    std::cout << (2 > 3);   // 0
+
+Sem os parênteses, a segunda linha nem compila.
+
+Onde se erra: tentar decorar a tabela toda. Quase ninguém sabe de cor. Na
+dúvida, ponha parênteses: eles não custam nada e ajudam quem vai ler.

@@ -1,0 +1,25 @@
+Ponto ou seta
+
+Os dois dão acesso ao que está dentro de um objeto. O que muda é o que você
+tem na mão: o objeto ou o endereço dele.
+
+    struct Relogio {
+        int hora = 7;
+    };
+
+    Relogio r;
+    Relogio* p = &r;
+    r.hora      // 7
+    p->hora     // 7
+    (*p).hora   // 7
+
+Os parênteses da última são obrigatórios. O ponto é mais forte que o *, e
+sem eles o C++ leria *(p.hora).
+
+Uma referência usa ponto, porque é só outro nome para o objeto.
+
+Se você trocar um pelo outro, a mensagem diz o que havia ali: "pointer type"
+é um endereço, e "non-pointer type" é um objeto.
+
+Onde se erra: achar que a seta protege de alguma coisa. Ela é só um atalho
+para o *. Com um ponteiro nulo, p->hora derruba o programa do mesmo jeito.

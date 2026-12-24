@@ -1,0 +1,27 @@
+Quando não há nada lá
+
+Um ponteiro precisa de um jeito de dizer "nada aqui", e esse valor é o
+nullptr. Uma função de busca pode usá-lo: devolve o endereço do que achou,
+ou nullptr.
+
+    const int* achar(const std::vector<int>& v, int alvo) {
+        for (const int& n : v) {
+            if (n == alvo) return &n;
+        }
+        return nullptr;
+    }
+
+    std::vector<int> v = {4, 8};
+    achar(v, 8) != nullptr   // true
+    achar(v, 5) != nullptr   // false
+
+Quem recebe esse ponteiro tem a obrigação de perguntar antes de usar.
+
+O criador da ideia, Tony Hoare, chamou-a de "meu erro de um bilhão de
+dólares", pelo estrago que essa pergunta esquecida já causou.
+
+Se a função sempre precisa de um valor, receba uma referência. Ela não tem
+como ser nula.
+
+Onde se erra: conferir tarde. A pergunta só protege o que vem depois dela,
+então precisa ser a primeira coisa da função.

@@ -1,0 +1,26 @@
+Um item de cada vez
+
+O for com dois-pontos passa por todos os itens, sem índice nem limite para
+errar. Quando você não precisa da posição, ele é a melhor escolha.
+
+A cada volta, o item é criado de novo, como o parâmetro de uma função. E
+valem as mesmas três formas:
+
+- só o tipo: uma cópia do item.
+- com &: o próprio item, para mudar.
+- com const e &: o próprio item, só para ler. É a melhor para textos e
+  objetos, porque não copia nada.
+
+    std::string frase = "oi";
+    for (char& c : frase) {
+        c = std::toupper(c);
+    }
+    frase   // "OI"
+
+Um std::string também pode ser percorrido assim, letra por letra.
+
+Muita gente escreve auto no lugar do tipo, como em const auto& item.
+
+Onde se erra: acrescentar ou tirar itens da lista no meio do laço. O vector
+pode mudar de lugar na memória, e o for continua olhando para o endereço
+antigo.

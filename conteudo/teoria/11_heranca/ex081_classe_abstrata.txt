@@ -1,0 +1,30 @@
+Um contrato a cumprir
+
+Quanto custa uma coisa qualquer? Não há resposta. Em vez de inventar um
+corpo que devolve 0, a mãe diz que não sabe, e que cada filha é obrigada a
+responder.
+
+    class Cobravel {
+    public:
+        virtual double preco() const = 0;
+    };
+
+    class Frete : public Cobravel {
+    public:
+        double preco() const override { return 12.5; }
+    };
+
+    Frete frete;
+    const Cobravel& c = frete;
+    c.preco()     // 12.5
+    Cobravel d;   // não compila
+
+Uma classe só com métodos assim faz o papel das interfaces de outras
+linguagens. Ela descreve o que algo sabe fazer, e não como.
+
+Não dá para criar objetos dela, mas dá para ter referências e ponteiros. É
+para isso que ela existe.
+
+Onde se erra: procurar o problema na linha da mensagem, a que tenta criar o
+objeto. O conserto é na classe: falta um método, ou a assinatura dele não é
+igual à pedida.

@@ -1,0 +1,23 @@
+O lixo da memória
+
+O C++ segue uma regra: você não paga pelo que não pediu. Zerar a memória
+custa um pouquinho, então ele não faz isso sozinho com os tipos simples,
+como int, double e bool. A variável fica com o que o dono anterior daquele
+lugar deixou.
+
+Os tipos da biblioteca se preparam ao nascer:
+
+    std::string texto;
+    texto.size()   // 0
+
+E chaves vazias dão um valor inicial, que nos números é zero:
+
+    double troco{};
+    troco   // 0
+
+O perigo do lixo é que ele varia. O programa pode dar certo na sua máquina e
+errado em outra, ou falhar só de vez em quando. São os defeitos mais
+difíceis de achar.
+
+Onde se erra: criar a variável agora e deixar para preencher depois. Crie só
+quando já tiver o valor, e o problema não aparece.

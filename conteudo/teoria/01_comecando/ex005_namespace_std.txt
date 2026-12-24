@@ -1,0 +1,25 @@
+Caixas com nome
+
+Uma biblioteca grande usa nomes comuns: count, max, list, find. Se o seu
+programa também tiver um max, qual deles vale? O namespace resolve isso. É
+uma caixa com nome, e o que está dentro é chamado pelo nome completo.
+
+    namespace loja {
+        int desconto = 10;
+    }
+    namespace banco {
+        int desconto = 3;
+    }
+
+    loja::desconto    // 10
+    banco::desconto   // 3
+
+Os dois convivem sem briga. O std é só mais uma caixa, a da biblioteca
+padrão, e o nome vem de standard.
+
+O "using namespace std;" despeja a caixa inteira no seu arquivo, com
+milhares de nomes. Em um exemplo curto, não faz mal. Em um programa grande,
+um nome seu acaba brigando com um da biblioteca.
+
+Onde se erra: pôr std:: em tudo. As palavras da própria linguagem, como int,
+if e return, não têm sobrenome, e as suas variáveis também não.

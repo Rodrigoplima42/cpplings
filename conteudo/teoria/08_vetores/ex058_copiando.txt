@@ -1,0 +1,26 @@
+A variável é o valor
+
+Em Java e em Python, b = a faz as duas variáveis apontarem para a mesma
+lista. Em C++, a variável é a lista. Atribuir copia tudo, e as duas seguem
+vidas separadas.
+
+    std::string a = "mar";
+    std::string b = a;
+    b += "es";
+    a   // "mar"
+    b   // "mares"
+
+Isso vale para textos, listas, structs e tudo o que você criar. O programa
+fica mais fácil de entender, porque ninguém mexe no seu valor pelas costas.
+
+A cópia tem um preço, que cresce com a lista. Para só ler, prefira uma
+referência const.
+
+A comparação também olha o conteúdo:
+
+    std::vector<int> x = {1, 2};
+    std::vector<int> y = {1, 2};
+    x == y   // true
+
+Onde se erra: um & a mais ou a menos. É um símbolo só, o programa compila
+dos dois jeitos, e é ele que decide se existem duas listas ou uma.

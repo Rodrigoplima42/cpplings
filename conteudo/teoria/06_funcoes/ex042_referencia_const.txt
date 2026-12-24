@@ -1,0 +1,22 @@
+Ler sem copiar
+
+Copiar um int é de graça. Copiar um texto de um milhão de letras não é:
+gasta tempo e memória para duplicar tudo. Uma referência passa só o
+endereço, que tem 8 bytes, seja qual for o tamanho do original.
+
+O const completa o acordo. A função promete não mexer, e o compilador cobra:
+
+    void espiar(const std::string& s) {
+        s += "!";   // não compila
+    }
+
+Com essa promessa, ela aceita também valores que não são de ninguém, como o
+resultado de uma soma de textos. Eles vivem só até o fim da linha, e mudar
+algo assim não teria sentido.
+
+A regra prática: int, double, char e bool vão por cópia. Textos, listas e
+classes vão por referência const. A referência comum fica para quando a
+função precisa mesmo mudar o original.
+
+Onde se erra: usar uma referência para um int só por hábito. Copiar 4 bytes
+custa menos que seguir um endereço de 8.

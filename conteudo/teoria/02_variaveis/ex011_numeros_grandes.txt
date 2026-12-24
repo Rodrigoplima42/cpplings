@@ -1,0 +1,20 @@
+Quantos bits cabem ali
+
+Um int tem 32 bits. Com eles dá para formar uns 4 bilhões de combinações, e
+metade fica para os negativos. É daí que vem o limite de pouco mais de 2
+bilhões.
+
+    std::numeric_limits<int>::max()   // 2147483647
+    sizeof(int)                       // 4
+    sizeof(long long)                 // 8
+
+O long long tem 64 bits e vai até uns 9 quintilhões. O numeric_limits vem de
+<limits>.
+
+O padrão do C++ só garante tamanhos mínimos. Quando você precisa de um
+tamanho certo, <cstdint> tem nomes que dizem tudo: std::int32_t,
+std::int64_t, std::uint8_t.
+
+Onde se erra: usar o maior tipo em tudo, por garantia. Em uma variável
+solta, não faz diferença. Em uma lista com milhões de itens, é o dobro da
+memória. O int é a escolha normal, e os outros entram quando há um motivo.

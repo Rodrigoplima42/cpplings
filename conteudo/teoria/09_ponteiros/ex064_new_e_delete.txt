@@ -1,0 +1,21 @@
+Memória com prazo e sem prazo
+
+As variáveis comuns ficam na pilha. Nascem na declaração e somem na chave
+que fecha. É rápido e automático, mas nada sobrevive ao bloco.
+
+O new pega memória em outra área, o heap. Ela dura até alguém devolver,
+mesmo que a função já tenha acabado. O C++ não tem um coletor de lixo, como
+Java e Python, que recolhe sozinho o que ninguém mais usa.
+
+    double* p = new double(2.5);
+    *p * 2   // 5
+    delete p;
+
+Quando o programa termina, o sistema recolhe tudo, então um vazamento
+pequeno nem se nota. O problema é o programa que fica aberto por semanas e
+perde um pouco por minuto.
+
+Onde se erra: sair no meio do caminho. Se houver um return ou uma exceção
+antes do delete, ele não roda. É por isso que o C++ moderno quase não usa
+new direto: os ponteiros inteligentes, que vêm mais adiante, devolvem
+sozinhos.

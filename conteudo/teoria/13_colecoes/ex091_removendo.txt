@@ -1,0 +1,24 @@
+O índice fica, a lista anda
+
+Em um vector não podem sobrar buracos. Tirar um item puxa todos os
+seguintes, e quem estava logo depois passa a ocupar a mesma posição.
+
+    std::vector<char> v = {'a', 'b', 'c', 'd'};
+    v.erase(v.begin() + 1);
+    v[1]       // 'c'
+    v.size()   // 3
+
+O laço não sabe disso. Se ele der o passo como sempre, quem ocupou o lugar
+vago nunca é olhado.
+
+Puxar os itens também custa, e a cada retirada a lista anda de novo. Desde o
+C++20 há um jeito que passa por ela uma vez só:
+
+    std::vector<std::string> nomes = {"Ana", "", "Rui", ""};
+    std::erase(nomes, "");
+    nomes   // {"Ana", "Rui"}
+
+O std::erase_if faz o mesmo com uma condição no lugar do valor.
+
+Onde se erra: testar só com itens separados. Aí o laço errado também acerta.
+Teste sempre com dois seguidos que precisam sair.

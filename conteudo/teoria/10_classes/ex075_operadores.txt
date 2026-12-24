@@ -1,0 +1,25 @@
+Operadores são funções
+
+Quando você escreve a + b, o C++ procura uma função chamada operator+ que
+aceite os dois tipos. Com textos, quem escreveu essa função foi a
+biblioteca. Com os seus tipos, é você.
+
+    struct Tempo {
+        int minutos = 0;
+    };
+
+    bool operator<(const Tempo& a, const Tempo& b) {
+        return a.minutos < b.minutos;
+    }
+
+    Tempo{30} < Tempo{45}   // true
+
+O << do std::cout é um desses casos. No C, ele só desloca bits. Foi a
+biblioteca que lhe deu outro sentido.
+
+Só valem os operadores que já existem, e a força de cada um não muda: o *
+continua vindo antes do +. O que 1 + 1 faz também não dá para mudar.
+
+Onde se erra: dar a um operador um sentido que ninguém espera. Um + que
+apaga alguma coisa compila, e vira uma armadilha. Se o significado não for
+óbvio, use um método com nome.

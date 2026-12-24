@@ -37,8 +37,10 @@ void ModoInterativo::rodar(const Exercicio& inicial) {
 
 bool ModoInterativo::tratar(int tecla) {
     bool confirmou = confirmando_recomeco_ && minuscula(tecla) == 'r';
+    bool estava_na_teoria = na_teoria_;
     if (tecla != Terminal::ENTER) {
         confirmando_recomeco_ = false;
+        na_teoria_ = false;
         aviso_.clear();
     }
     switch (minuscula(tecla)) {
@@ -48,6 +50,10 @@ bool ModoInterativo::tratar(int tecla) {
             } else {
                 dicas_visiveis_++;
             }
+            desenhar();
+            return true;
+        case 'e':
+            na_teoria_ = !estava_na_teoria;
             desenhar();
             return true;
         case 'n':
@@ -78,6 +84,7 @@ bool ModoInterativo::tratar(int tecla) {
         case Terminal::FIM:
             return false;
         default:
+            na_teoria_ = estava_na_teoria;  // a tela continua como está
             return true;
     }
 }
@@ -102,6 +109,7 @@ void ModoInterativo::ir_para(const Exercicio& exercicio) {
 void ModoInterativo::avaliar() {
     aviso_.clear();
     confirmando_recomeco_ = false;
+    na_teoria_ = false;
     terminal_.limpar();
     tela::cabecalho(curso_, *atual_);
     std::cout << apagado("Compilando...") << std::endl;
@@ -114,18 +122,24 @@ void ModoInterativo::avaliar() {
 void ModoInterativo::desenhar() const {
     terminal_.limpar();
     tela::cabecalho(curso_, *atual_);
-    tela::resultado(resultado_);
-    if (passou(resultado_)) tela::solucao(*atual_);
-    if (dicas_visiveis_ > 0) tela::dicas(*atual_, resultado_, dicas_visiveis_);
+    if (na_teoria_) {
+        tela::teoria(*atual_);
+    } else {
+        tela::resultado(resultado_);
+        if (passou(resultado_)) tela::solucao(*atual_);
+        if (dicas_visiveis_ > 0) tela::dicas(*atual_, resultado_, dicas_visiveis_);
+    }
     if (!aviso_.empty()) std::cout << '\n' << amarelo(aviso_) << '\n';
     std::cout << '\n' << botoes() << std::endl;
 }
 
+/** Em duas linhas, para caber em 80 colunas: as do exercício e as do curso. */
 std::string ModoInterativo::botoes() const {
-    std::string linha = botao("d", dicas_visiveis_ == 0 ? "dica" : "mais dica")
-            + (passou(resultado_) ? botao("n", "próximo") : botao("p", "pular"))
+    std::string linhas = botao("d", dicas_visiveis_ == 0 ? "dica" : "mais dica")
+            + botao("e", na_teoria_ ? "voltar" : "teoria")
+            + (passou(resultado_) ? botao("n", "próximo") : botao("p", "pular")) + "\n"
             + botao("l", "lista") + botao("r", "recomeçar") + botao("t", "resetar tudo") + botao("s", "sair");
-    return terminal_.tecla_direta() ? linha : linha + apagado("(tecla + Enter)");
+    return terminal_.tecla_direta() ? linhas : linhas + apagado("(tecla + Enter)");
 }
 
 void ModoInterativo::escolher_no_mapa() {

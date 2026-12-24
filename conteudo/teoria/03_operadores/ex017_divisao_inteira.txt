@@ -1,0 +1,23 @@
+O tipo do resultado
+
+O C++ decide o tipo de uma conta olhando só para os dois lados dela. Onde o
+resultado será guardado não importa: quando ele chega lá, o pedaço já se
+perdeu.
+
+    double erro = 9 / 4;
+    erro      // 2
+    9 / 4.0   // 2.25
+
+Com um int e um double, o int é convertido antes, e a conta sai em double.
+Basta um dos lados.
+
+A divisão inteira também é útil. Em 135 minutos cabem 2 horas cheias:
+
+    135 / 60   // 2
+    -7 / 2     // -3
+
+Ela corta na direção do zero, e por isso -7 / 2 não dá -4.
+
+Onde se erra: converter tarde demais. static_cast<double>(9 / 4) faz a
+divisão inteira primeiro e converte o que sobrou, que é 2. A conversão
+precisa ser de um dos números, antes da divisão.

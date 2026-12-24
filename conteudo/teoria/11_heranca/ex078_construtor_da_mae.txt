@@ -1,0 +1,27 @@
+Primeiro a mãe
+
+Dentro de um objeto da filha existe uma parte que é da mãe. Ela é construída
+primeiro, porque a filha pode precisar dela. Na hora de destruir, a ordem é
+a contrária.
+
+    class Base {
+    public:
+        Base(int n) { std::cout << "base " << n << ", "; }
+    };
+
+    class Topo : public Base {
+    public:
+        Topo(int n) : Base(n * 2) { std::cout << "topo"; }
+    };
+
+    Topo t(4);   // base 8, topo
+
+A filha escolhe o que entregar à mãe, e pode até fazer uma conta antes.
+
+Se você não disser nada, o C++ tenta o construtor da mãe que não pede
+argumentos. Quando ele não existe, o erro fala de uma chamada que você não
+escreveu: é essa, a automática.
+
+Onde se erra: tentar preencher os atributos da mãe na lista da filha. Ali só
+entram a mãe inteira e os atributos da própria filha. O resto é com o
+construtor da mãe.

@@ -1,0 +1,28 @@
+É um tipo de
+
+A herança diz que uma coisa é um tipo da outra: uma poupança é uma conta. A
+filha recebe tudo da mãe e acrescenta o que é só dela. Onde se pede uma
+conta, uma poupança serve.
+
+    class Conta {
+    public:
+        int saldo = 100;
+    };
+
+    class Poupanca : public Conta {
+    public:
+        void render() { saldo += 1; }
+    };
+
+    Poupanca p;
+    p.render();
+    p.saldo   // 101
+
+O que é private na mãe continua fechado até para a filha. Existe um
+meio-termo, o protected: a filha alcança, e quem está de fora não.
+
+Em um struct, a herança já é pública sem dizer nada. Em uma class, não.
+
+Onde se erra: herdar só para aproveitar código. Um carro não é um tipo de
+motor, ele tem um motor. Nesse caso, o motor é um atributo do carro, e não a
+mãe dele.

@@ -1,0 +1,23 @@
+O argumento que você não passou
+
+Quem preenche o valor padrão é o compilador, no lugar da chamada. Ao ver
+linha(5), ele chama linha(5, '-'). Para a função, não há diferença: ela
+sempre recebe tudo.
+
+    std::string linha(int tamanho, char c = '-') {
+        return std::string(tamanho, c);
+    }
+
+    linha(5)        // "-----"
+    linha(3, '=')   // "==="
+
+Como os argumentos entram pela ordem, só dá para omitir do fim para o
+começo. Não existe pular um do meio.
+
+É um bom jeito de acrescentar uma opção a uma função já usada em muitos
+lugares, sem mexer em nenhuma das chamadas.
+
+Onde se erra: juntar valor padrão com sobrecarga. Se existir também uma
+linha(int), a chamada linha(5) serve para as duas, e o compilador recusa. E,
+se a função for anunciada em um lugar e escrita em outro, o padrão vai só no
+anúncio.

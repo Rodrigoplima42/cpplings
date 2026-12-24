@@ -1,0 +1,22 @@
+Saídas no meio do laço
+
+O break é bom para buscas: achou, não há motivo para continuar.
+
+    int divisor = 0;
+    for (int d = 2; d < 91; d++) {
+        if (91 % d == 0) {
+            divisor = d;
+            break;
+        }
+    }
+    divisor   // 7
+
+O continue descarta logo os casos que não interessam, sem aumentar o recuo
+do resto. No for, o passo ainda é dado antes da próxima volta.
+
+Os dois valem só para o laço mais próximo. Com um laço dentro do outro, o
+break sai do de dentro, e o de fora segue. Para sair de tudo, o mais limpo é
+pôr o código em uma função e usar return.
+
+Onde se erra: em um while, um continue antes da linha que muda o valor. A
+linha é pulada, a condição fica igual, e o laço não acaba mais.

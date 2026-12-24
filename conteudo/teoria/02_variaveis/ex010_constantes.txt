@@ -1,0 +1,22 @@
+Uma promessa cobrada
+
+const é uma promessa feita ao compilador, e é ele quem cobra. Ela não custa
+nada com o programa rodando, porque a conferência acontece antes.
+
+    const int MESES = 12;
+    MESES * 30    // 360
+    MESES = 13;   // não compila
+
+Para quem lê, vale muito. Ao ver um const, você sabe que o valor é aquele
+até o fim, sem precisar procurar no resto do código.
+
+Há um parente mais forte, o constexpr. Ele exige que o valor já seja
+conhecido na hora de compilar, e serve onde isso é obrigatório, como no
+tamanho de um array.
+
+    constexpr int LADO = 8;
+    constexpr int CASAS = LADO * LADO;
+    CASAS   // 64
+
+Onde se erra: criar um const sem valor, pensando em preencher depois. Como
+não dá para mudar, ele precisa nascer completo, e o compilador recusa.

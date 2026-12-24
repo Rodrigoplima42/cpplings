@@ -1,0 +1,24 @@
+O que a função pede
+
+Os parâmetros são variáveis que pertencem à função. Elas nascem na chamada,
+com os valores que você passou, e somem no fim. De fora, ninguém as vê.
+
+    int segundos(int horas, int minutos) {
+        return horas * 3600 + minutos * 60;
+    }
+
+    segundos(1, 30)    // 5400
+    segundos(1.9, 0)   // 3600
+
+Os valores entram pela ordem, e não pelo nome. Se dois parâmetros são int e
+você troca os valores, o compilador não tem como notar.
+
+Na segunda chamada, o 1.9 foi cortado para caber no int, sem aviso. O C++
+converte sempre que consegue.
+
+O tipo precisa ser repetido em cada parâmetro. O atalho int a, b só vale ao
+criar variáveis.
+
+Onde se erra: ler "cannot be used as a function" e procurar o erro na
+chamada. Muitas vezes é a função que foi escrita errada, e o compilador a
+entendeu como uma variável.

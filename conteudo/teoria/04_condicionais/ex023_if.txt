@@ -1,0 +1,22 @@
+O que conta como verdade
+
+A condição do if precisa virar um bool. Uma comparação já é. Mas o C++
+também aceita números, e a regra é simples: zero é falso, e qualquer outro
+valor é verdadeiro.
+
+    int fila = 3;
+    if (fila) {
+        std::cout << "tem gente";
+    }
+
+    // tem gente
+
+Funciona, mas fila > 0 diz melhor o que você quer.
+
+Os parênteses fazem parte do if, e não da conta. São eles que mostram ao
+compilador onde a condição acaba e onde começa o que será executado, já que
+as chaves são opcionais.
+
+Onde se erra: pôr um ponto e vírgula logo depois da condição. if (fila > 5);
+já é um if completo, com o corpo vazio. O bloco que vem embaixo não pertence
+a ele e roda sempre.

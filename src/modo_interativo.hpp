@@ -25,6 +25,7 @@ private:
     std::string conteudo_;
     int dicas_visiveis_ = 0;
     bool confirmando_recomeco_ = false;
+    bool na_teoria_ = false;
     std::string aviso_;
 
     /** Estas duas devolvem false quando é hora de sair. */

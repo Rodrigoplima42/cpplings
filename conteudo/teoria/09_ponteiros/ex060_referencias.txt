@@ -1,0 +1,21 @@
+Um apelido para a vida toda
+
+Uma referência não é uma variável nova. É outro nome para uma que já existe,
+e o compilador trata os dois como a mesma coisa.
+
+    int original = 1;
+    int& outro = original;
+    int terceiro = 50;
+    outro = terceiro;
+    original   // 50
+
+Repare na quarta linha. Ela não faz outro virar apelido de terceiro: ela
+copia o 50 para dentro de original. Como não existe um jeito de trocar o
+dono depois, ele precisa ser escolhido na criação.
+
+O & tem dois papéis. Junto de um tipo, como em int&, cria uma referência. Na
+frente de uma variável, como em &x, pega o endereço dela, que é o assunto do
+próximo.
+
+Onde se erra: esperar que o auto guarde uma referência. auto x = v[0]; copia
+o item. Para um apelido, é preciso pedir: auto& x = v[0];

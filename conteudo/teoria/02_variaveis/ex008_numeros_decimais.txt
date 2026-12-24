@@ -1,0 +1,23 @@
+Exato ou aproximado
+
+Um int guarda o número exato. Um double guarda uma aproximação: uns 15
+algarismos e a posição do ponto, como na notação científica. Ele vai do
+minúsculo ao gigante, mas nem tudo cabe exato.
+
+    0.1 + 0.2 == 0.3   // false
+
+Em binário, 0.1 não acaba nunca, como 1/3 nos nossos decimais. Sobra um erro
+minúsculo, e ele aparece na comparação.
+
+Ao passar de double para int, o C++ corta, e não arredonda:
+
+    int corte = 9.99;
+    int redondo = std::round(9.99);
+    corte     // 9
+    redondo   // 10
+
+O std::round vem de <cmath>.
+
+Onde se erra: comparar dois double com ==. O jeito seguro é ver se a
+diferença entre eles é bem pequena. É também por isso que muito programa que
+lida com dinheiro guarda os centavos em um inteiro.

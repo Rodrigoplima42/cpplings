@@ -45,6 +45,7 @@ std::vector<std::string> problemas(const Exercicio& e, Executor& executor) {
     if (e.dicas().size() < MINIMO_DICAS) {
         achados.push_back("tem menos de " + std::to_string(MINIMO_DICAS) + " dicas");
     }
+    if (e.teoria().empty()) achados.push_back("falta a teoria");
     return achados;
 }
 

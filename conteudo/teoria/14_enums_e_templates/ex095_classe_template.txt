@@ -1,0 +1,28 @@
+Um molde para tipos
+
+std::vector<int> e std::vector<double> são dois tipos diferentes, feitos do
+mesmo molde. O compilador cria um de cada, e só os que você usar.
+
+    template <typename T>
+    struct Par {
+        T primeiro;
+        T segundo;
+
+        T soma() const { return primeiro + segundo; }
+    };
+
+    Par<int> p{2, 3};
+    Par<std::string> q{"so", "bra"};
+    p.soma()   // 5
+    q.soma()   // "sobra"
+
+O T pode aparecer em qualquer lugar em que caberia um tipo: atributos,
+parâmetros e retornos. A linha do template vale só para a definição logo
+abaixo dela.
+
+Um molde costuma ficar inteiro no .hpp. Para criar uma versão, o compilador
+precisa ver o corpo, e não só o anúncio.
+
+Onde se erra: trocar o tipo em um lugar e esquecer em outro. Um int que
+sobrou funciona com Par<int> e falha com textos. Teste sempre com dois tipos
+bem diferentes.

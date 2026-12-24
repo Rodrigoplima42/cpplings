@@ -1,0 +1,24 @@
+Rótulos, e não blocos
+
+Um case não é um bloco. É um rótulo, um lugar para onde pular. O switch pula
+para o rótulo certo e segue em frente, linha por linha, como se os outros
+rótulos não estivessem ali.
+
+Isso vem do C e às vezes ajuda, quando vários casos têm a mesma resposta:
+
+    char tecla = 'S';
+    bool sair = false;
+    switch (tecla) {
+        case 's':
+        case 'S':
+            sair = true;
+    }
+    sair   // true
+
+Quando você quer que um caso com código continue no seguinte, escreva
+[[fallthrough]]; no fim dele. Quem lê entende que não foi esquecimento.
+
+O switch aceita inteiros, char e enums. Com textos, use if.
+
+Onde se erra: tentar pôr uma comparação no case, como case > 5. Cada um é um
+valor exato, conhecido na hora de compilar. Para faixas de valores, use if.

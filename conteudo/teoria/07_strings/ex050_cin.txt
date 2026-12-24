@@ -1,0 +1,24 @@
+A fila do teclado
+
+O que a pessoa digita não vai direto para a variável. Fica em uma fila, e a
+leitura vai tirando dela. Cada >> pula os espaços e as quebras de linha, lê
+um valor do tipo da variável e para no próximo espaço.
+
+O std::istringstream, de <sstream>, faz o mesmo com um texto pronto, e é bom
+para testar:
+
+    std::istringstream fila("Rio 40 graus");
+    std::string cidade;
+    int valor = 0;
+    fila >> cidade >> valor;
+    cidade   // "Rio"
+    valor    // 40
+
+A palavra "graus" continua na fila, esperando a próxima leitura.
+
+Onde se erra: pedir um int e receber letras. A leitura falha, a variável
+fica com 0, e tudo o que vier depois também falha. Ponha a leitura dentro de
+um if: ela mesma responde se deu certo.
+
+    bool leu = static_cast<bool>(fila >> valor);
+    leu   // false

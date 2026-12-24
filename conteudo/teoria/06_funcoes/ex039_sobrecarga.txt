@@ -1,0 +1,23 @@
+Um nome, várias versões
+
+Sem isso, a biblioteca precisaria de um nome para cada caso: abs_int,
+abs_double e por aí vai. Com a sobrecarga, há um nome para a ideia, e o
+compilador escolhe a versão pelos argumentos, antes de o programa rodar.
+
+    std::string tipo(int) { return "inteiro"; }
+    std::string tipo(double) { return "decimal"; }
+    std::string tipo(char) { return "letra"; }
+
+    tipo(5)     // "inteiro"
+    tipo(5.0)   // "decimal"
+    tipo('5')   // "letra"
+
+Um parâmetro que não será usado pode ficar sem nome, como aqui.
+
+O tipo devolvido não entra na escolha. Duas funções que só diferem nele não
+podem conviver:
+
+    double tipo(int) { return 0; }   // não compila
+
+Onde se erra: deixar duas versões igualmente boas para a mesma chamada. O
+compilador não adivinha, e reclama que ela é "ambiguous".

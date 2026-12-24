@@ -1,0 +1,23 @@
+O tipo que você não escreve
+
+O auto não cria uma variável sem tipo. Ele pede ao compilador que escreva o
+tipo por você, olhando para o valor. No programa pronto, não sobra diferença
+nenhuma.
+
+    auto x = 7;
+    auto y = 7.0;
+    x / 2   // 3
+    y / 2   // 3.5
+
+Um é int, o outro é double, e a conta muda por causa disso. Quem lê precisa
+reparar no ponto.
+
+Ele ajuda mesmo quando o tipo é comprido. Existem coisas como
+std::map<std::string, int>::iterator, e escrever isso não esclarece nada.
+Quando o tipo é curto e importa, deixe-o à vista.
+
+Onde se erra: com texto entre aspas, o auto não escolhe std::string. Ele
+escolhe const char*, um tipo antigo, sem os métodos que você espera.
+
+    auto nome = "Ana";
+    nome.size();   // não compila

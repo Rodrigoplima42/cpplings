@@ -7,8 +7,8 @@ quebrado ou incompleto: você conserta, salva e vê o resultado na hora.
 
 > [!IMPORTANT]
 > - **Tudo aqui foi gerado por IA:** o código, os exercícios, as soluções, as
->   dicas, a logo e este texto, com o Claude Code, da Anthropic. Pode haver
->   erros.
+>   dicas, a teoria, a logo e este texto, com o Claude Code, da Anthropic. Pode
+>   haver erros.
 > - **Só funciona em Linux.**
 > - **Inspirado no [rustlings](https://github.com/rust-lang/rustlings)**, os exercícios
 >   de Rust que deram origem à ideia. Este projeto não é oficial nem tem ligação
@@ -36,6 +36,7 @@ progresso ficam só no seu computador: o git ignora os dois.
 | Tecla | O que faz |
 |-------|-----------|
 | `d` | **Dica.** Explica em português o erro atual e mostra uma dica. Aperte de novo para a próxima, cada vez mais direta |
+| `e` | **Teoria.** Explica o que está por trás do exercício, com outro exemplo e os enganos mais comuns. Aperte de novo para voltar |
 | `n` | Vai para o próximo, depois que o exercício passa |
 | `p` | Pula o exercício e deixa para depois |
 | `l` | Mostra o progresso e permite ir para qualquer exercício |
@@ -43,8 +44,8 @@ progresso ficam só no seu computador: o git ignora os dois.
 | `t` | Reseta tudo: devolve todos os exercícios ao original e zera o progresso (pede para digitar `sim`) |
 | `s` | Sai. O progresso fica salvo |
 
-Também há comandos avulsos, como `./cpplings rodar 12` e `./cpplings dica 12`.
-Veja todos com `./cpplings ajuda`.
+Também há comandos avulsos, como `./cpplings rodar 12`, `./cpplings dica 12` e
+`./cpplings teoria 12`. Veja todos com `./cpplings ajuda`.
 
 ## O que ele reprova além do normal
 
@@ -86,9 +87,12 @@ rigoroso do que o `g++` sozinho:
   `exercicios/`, e só o que ainda não existe lá é copiado.
 - `conteudo/solucoes`: uma solução para cada exercício.
 - `conteudo/dicas`: as dicas, da mais leve à mais direta, separadas por `~`.
+- `conteudo/teoria`: a teoria de cada exercício. A primeira linha é o título, e as
+  linhas recuadas com 4 espaços são código.
 - `lib/teste.hpp`: as verificações que os exercícios usam.
 - `lib/vigia.cpp`: o que pega os erros de memória. É ligado a todo exercício.
 - `src/explicador.cpp`: a explicação de cada erro.
+- `src/realce.cpp`: as cores dos exemplos de código da teoria.
 - `compile_flags.txt`: diz ao editor (clangd) onde está o `teste.hpp`.
 - `logo.svg` e `icone.svg`: a logo, com e sem o nome.
 
@@ -98,8 +102,8 @@ A ordem é a do nome dos arquivos. No cabeçalho de um exercício, o bloco
 
 Depois de mudar algo, rode `./cpplings validar`, ou `./cpplings validar 12 13`
 para conferir só alguns: ele confere se todo original falha, se toda solução
-passa e se todo erro tem explicação. O código do próprio cpplings é recompilado
-sozinho quando muda.
+passa, se todo erro tem explicação e se nenhuma teoria está faltando. O código do
+próprio cpplings é recompilado sozinho quando muda.
 
 ## Licença
 

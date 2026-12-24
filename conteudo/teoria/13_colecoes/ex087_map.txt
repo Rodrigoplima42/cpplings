@@ -1,0 +1,24 @@
+Um dicionário em ordem
+
+O map guarda pares e acha o valor pela chave, sem olhar todos. As chaves
+ficam em ordem, em uma árvore: em um milhão delas, bastam umas 20
+comparações.
+
+    std::map<std::string, int> idades;
+    idades["Caio"] = 31;
+    idades["Ana"] = 20;
+    for (const auto& [nome, idade] : idades) {
+        std::cout << nome << " " << idade << "; ";
+    }
+
+    // Ana 20; Caio 31;
+
+Ana entrou por último e saiu primeiro, porque a ordem é a das chaves. Os
+colchetes no for separam cada par em duas variáveis.
+
+Se a ordem não importa, o std::unordered_map costuma ser mais rápido. Em vez
+de comparar, ele calcula o lugar de cada chave.
+
+Onde se erra: esquecer que cada chave tem um valor só. O = joga fora o que
+havia ali. Para acumular, o valor novo precisa partir do antigo, como em
+qualquer acumulador.

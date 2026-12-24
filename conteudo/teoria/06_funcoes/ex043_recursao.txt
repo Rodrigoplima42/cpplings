@@ -1,0 +1,24 @@
+A pilha de chamadas
+
+Cada chamada ganha um espaço na pilha para os parâmetros e as variáveis
+dela, e devolve quando termina. Em uma função recursiva, as chamadas ficam
+esperando umas pelas outras, e os espaços se acumulam.
+
+    int soma_algarismos(int n) {
+        if (n < 10) {
+            return n;
+        }
+        return n % 10 + soma_algarismos(n / 10);
+    }
+
+    soma_algarismos(1984)   // 22
+
+Funciona por dois motivos: cada chamada entrega um número menor à próxima, e
+existe um caso que responde sem chamar ninguém.
+
+A pilha é pequena, em geral de 8 MB no Linux. Quando ela acaba, o programa
+cai. Esse é o stack overflow, que deu nome ao site.
+
+Onde se erra: pensar só nos valores comuns. Um caso de parada que espera um
+número exato pode ser pulado. Teste com zero, com negativos e com o menor
+valor que possa chegar.

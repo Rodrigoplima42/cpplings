@@ -1,0 +1,29 @@
+Nascer pronto
+
+Sem um construtor, um objeto pode ficar pela metade: alguém o cria e esquece
+de preencher o resto. O construtor fecha essa porta. Se ele pede um valor,
+não há como criar o objeto sem dar um.
+
+    class Senha {
+    public:
+        Senha(int tamanho) {
+            texto = std::string(tamanho, '*');
+        }
+
+        std::string texto;
+    };
+
+    Senha s(4);
+    s.texto    // "****"
+    Senha t;   // não compila
+
+Repare na última linha. Enquanto você não escreve nenhum construtor, o C++
+dá de graça um que não pede nada. Quando você escreve o primeiro, ele deixa
+de dar.
+
+Uma classe pode ter vários, com parâmetros diferentes, como em qualquer
+sobrecarga.
+
+Onde se erra: criar um objeto sem argumentos e pôr parênteses vazios. Robo
+r(); não cria nada: o C++ lê isso como o anúncio de uma função chamada r.
+Escreva Robo r; ou Robo r{};

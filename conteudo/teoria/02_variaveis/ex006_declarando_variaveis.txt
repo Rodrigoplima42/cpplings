@@ -1,0 +1,23 @@
+Um lugar na memória
+
+Declarar uma variável faz três coisas: reserva um pedaço da memória, dá um
+nome a ele e guarda o valor lá. O tipo diz quantos bytes reservar e como
+entender o que está neles.
+
+    int ano = 2026;
+    std::string cidade = "Belém";
+    sizeof(ano)   // 4
+
+O sizeof diz quantos bytes algo ocupa. Um int costuma ocupar 4.
+
+Em C++, o tipo é da variável e não muda mais. É isso que permite ao
+compilador conferir tudo antes de o programa rodar:
+
+    ano = "dois mil";   // não compila
+
+O int faz parte da linguagem. O std::string é da biblioteca, e por isso tem
+sobrenome e precisa do #include <string>.
+
+Onde se erra: ler "was not declared in this scope" e procurar um erro de
+digitação. Às vezes o nome está certo, e só nunca foi apresentado ao
+compilador.

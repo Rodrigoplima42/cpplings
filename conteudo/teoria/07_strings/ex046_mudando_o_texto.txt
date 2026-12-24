@@ -1,0 +1,22 @@
+Textos que mudam
+
+Em Java, C# e Python, um texto pronto nunca muda, e cada alteração cria
+outro. Em C++, o texto é seu, e você mexe direto nele.
+
+    std::string s = "casa";
+    s[3] = 'o';
+    s.push_back('s');
+    s   // "casos"
+    s.insert(0, "des");
+    s   // "descasos"
+
+Por dentro, ele guarda as letras em um bloco de memória com alguma folga.
+Enquanto couber, acrescentar é só escrever no espaço livre. Quando enche,
+ele pega um bloco maior e leva tudo para lá, sem você notar.
+
+Ao copiar com =, os dois textos ficam independentes. Mudar um não afeta o
+outro.
+
+Onde se erra: tentar trocar uma letra por duas com os colchetes. Cada
+posição guarda exatamente um char. Para trocar um pedaço por outro de
+tamanho diferente, existe s.replace(posição, quantidade, texto).

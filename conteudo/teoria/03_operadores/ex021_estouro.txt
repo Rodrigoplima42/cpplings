@@ -1,0 +1,19 @@
+O que a linguagem não promete
+
+O C++ tem regras que você não pode quebrar, e nem sempre alguém avisa.
+Quando uma delas é quebrada, o comportamento é indefinido: o padrão não diz
+o que acontece, e vale tudo.
+
+O motivo é velocidade. Se o compilador pode supor que uma soma nunca
+estoura, ele não gasta tempo conferindo e ainda simplifica as contas.
+
+O tipo da conta vem dos valores, e não de quem recebe o resultado. Em contas
+grandes, pelo menos um dos lados já precisa ser long long. O LL no fim de um
+número faz isso:
+
+    1'000'000LL * 1'000'000   // 1000000000000
+
+Onde se erra: testar, ver que deu certo e confiar. O mesmo programa pode dar
+o resultado certo hoje e outro amanhã, com uma versão diferente do
+compilador. Fora do cpplings, a opção -fsanitize=undefined do g++ pega boa
+parte desses casos.

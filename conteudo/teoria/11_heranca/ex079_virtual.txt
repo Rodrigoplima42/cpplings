@@ -1,0 +1,31 @@
+Quem responde
+
+Uma referência para a mãe pode estar olhando para uma filha. Qual versão do
+método vale? Normalmente, o compilador decide antes, pelo tipo escrito no
+código. Com virtual, a decisão é na hora, pelo objeto que está lá.
+
+    class Forma {
+    public:
+        virtual int lados() const { return 0; }
+        int cantos() const { return 0; }
+    };
+
+    class Triangulo : public Forma {
+    public:
+        int lados() const { return 3; }
+        int cantos() const { return 3; }
+    };
+
+    Triangulo t;
+    const Forma& f = t;
+    f.lados()    // 3
+    f.cantos()   // 0
+
+Só o primeiro é virtual, e só ele respondeu como triângulo.
+
+Para isso, cada objeto carrega um ponteiro escondido para uma tabela de
+funções. O custo é pequeno, mas o C++ só cobra de quem pede. Em Java, os
+métodos já são assim por padrão.
+
+Onde se erra: receber o objeto por cópia. A função fica só com a parte da
+mãe, e nem o virtual resolve.

@@ -1,0 +1,24 @@
+O endereço continua lá
+
+O delete não mexe no ponteiro. Ele devolve a memória, e o ponteiro segue com
+o mesmo número, agora de um lugar que pode ser de outro. É um ponteiro
+pendurado.
+
+Usá-lo é comportamento indefinido. Pode vir o valor antigo, pode vir lixo,
+ou você pode estragar algo que não tem nada a ver com isso. Muitas falhas de
+segurança em navegadores nascem assim.
+
+Um segundo delete no mesmo endereço também é indefinido. Um costume que
+ajuda é guardar nullptr logo depois de devolver:
+
+    int* p = new int(1);
+    delete p;
+    p = nullptr;
+    delete p;
+    p == nullptr   // true
+
+O segundo delete não fez nada, porque em um nullptr ele é permitido. E usar
+um ponteiro nulo cai na hora, em vez de fingir que deu certo.
+
+Onde se erra: ter dois ponteiros para o mesmo lugar. Pôr nullptr em um não
+muda o outro, que continua pendurado.

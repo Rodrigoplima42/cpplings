@@ -1,0 +1,21 @@
+Recados que não rodam
+
+Os comentários são jogados fora antes da tradução. Eles não deixam o
+programa maior nem mais lento, então use à vontade.
+
+Há duas formas. A de duas barras vai até o fim da linha. A outra tem começo
+e fim marcados, e cabe no meio de uma conta:
+
+    int prazo = 30 /* dias */ + 5;
+    prazo   // 35
+
+Comente o que o código não consegue dizer: o motivo de uma escolha, uma
+regra estranha, de onde saiu um número. Repetir o que a linha já diz só cria
+mais um texto para ficar desatualizado.
+
+Também é comum comentar uma linha para desligá-la por um tempo, enquanto se
+testa. Em muitos editores, o atalho é Ctrl + /.
+
+Onde se erra: um /* acaba no primeiro */ que aparecer, mesmo que haja outro
+/* no meio. Eles não se encaixam um dentro do outro, e o que sobra volta a
+ser lido como código.

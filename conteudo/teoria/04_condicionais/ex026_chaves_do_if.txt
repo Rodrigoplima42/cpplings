@@ -1,0 +1,22 @@
+O if só leva uma instrução
+
+Depois da condição, o if leva uma única instrução. Um bloco entre chaves
+conta como uma, não importa quantas linhas tenha. É para isso que as chaves
+servem ali.
+
+O recuo é para as pessoas. O C++ ignora os espaços, ao contrário do Python,
+em que eles decidem o que pertence a quê.
+
+    int x = 1;
+    if (x > 5)
+        x = 100;
+    x++;
+    x   // 2
+
+Em 2014, uma linha repetida depois de um if sem chaves abriu uma falha séria
+de segurança nos iPhones e nos Macs. O caso ficou conhecido como "goto
+fail", e depois dele os compiladores ganharam o aviso que compara o recuo
+com o que o código faz de verdade.
+
+Onde se erra: acrescentar uma segunda linha a um if que nasceu sem chaves.
+Quem usa as chaves sempre, até com uma linha só, não passa por isso.

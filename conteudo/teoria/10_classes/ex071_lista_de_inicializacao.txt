@@ -1,0 +1,26 @@
+Antes da chave que abre
+
+Quando o corpo do construtor começa, os atributos já existem. O que você faz
+lá dentro é trocar o valor deles. A lista, depois dos dois-pontos, age
+antes: diz com que valor cada um nasce.
+
+    class Fita {
+    public:
+        Fita(int cm) : metros(cm / 100.0), cor("azul") {}
+
+        const double metros;
+        std::string cor;
+    };
+
+    Fita(250).metros   // 2.5
+
+Para um int, tanto faz. Um texto fora da lista nasceria vazio e receberia o
+valor em seguida: dois trabalhos no lugar de um. E três casos não têm outra
+saída: um const, uma referência e um objeto cuja classe pede argumentos.
+
+Antes dos parênteses vai o atributo. Dentro deles, o valor, que pode ser uma
+conta.
+
+Onde se erra: na ordem. Os atributos nascem na ordem em que a classe os
+declara, e não na ordem da lista. Se um usa o valor do outro, isso importa,
+e o g++ avisa quando as duas ordens são diferentes.

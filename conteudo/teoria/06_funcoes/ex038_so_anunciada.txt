@@ -1,0 +1,19 @@
+Duas etapas até o programa
+
+Criar um programa em C++ tem duas etapas. O compilador traduz cada arquivo
+.cpp sozinho, sem ver os outros. Depois, o ligador junta os pedaços e casa
+cada chamada com o corpo da função.
+
+O anúncio é o que permite chamar algo que está em outro lugar. Ele se chama
+declaração, e o corpo é a definição:
+
+    int metade(int n);
+    std::string marca();
+
+Isso explica os arquivos .hpp. Eles guardam os anúncios, e cada .cpp que
+precisa deles os inclui. Um programa grande tem milhares de arquivos assim,
+e, quando um muda, só ele é traduzido de novo.
+
+Onde se erra: procurar o problema na linha que o "undefined reference"
+mostra. Ela está certa, e só pediu algo que não veio. Ou o corpo não existe,
+ou existe com um nome ou com tipos um pouco diferentes dos do anúncio.

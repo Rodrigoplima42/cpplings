@@ -1,0 +1,20 @@
+Primeiro faz, depois pergunta
+
+O do while serve quando a primeira volta é obrigatória, porque só depois
+dela existe algo para conferir. Um menu é o caso clássico: primeiro mostra
+as opções, depois vê se a pessoa quer sair.
+
+    int n = 100;
+    do {
+        n++;
+    } while (n < 10);
+    n   // 101
+
+A condição já era falsa no começo, e mesmo assim o corpo rodou uma vez.
+
+Repare no ponto e vírgula depois da condição. É o único laço que leva um
+ali, porque nele a instrução acaba nos parênteses, e não na chave.
+
+Onde se erra: criar uma variável dentro das chaves e usá-la na condição. A
+condição fica do lado de fora, onde essa variável já sumiu. Declare antes do
+do.

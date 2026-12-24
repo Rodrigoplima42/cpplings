@@ -1,0 +1,26 @@
+Um aviso em forma de número
+
+O find devolve uma posição, e a posição 0 é válida: quer dizer "achei logo
+no começo". Então como dizer "não achei"? A saída foi reservar o maior
+número possível, que nenhum texto alcança.
+
+    std::string s = "banana";
+    s.find("na")      // 2
+    s.find("na", 3)   // 4
+    s.find("ba")      // 0
+
+O segundo argumento diz de onde começar a procurar. É assim que se acham as
+vezes seguintes.
+
+Para as pontas, o C++20 trouxe perguntas prontas, que já respondem com um
+bool:
+
+    s.starts_with("ba")   // true
+    s.ends_with("nu")     // false
+
+Onde se erra: usar o resultado direto como sim ou não. Dá errado nas duas
+pontas. Não achar é um número enorme, que vira true. E achar no começo é 0,
+que vira false:
+
+    bool tem_ba = s.find("ba");
+    tem_ba   // false

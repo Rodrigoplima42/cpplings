@@ -39,6 +39,11 @@ std::vector<std::string> Exercicio::dicas() const {
     return resultado;
 }
 
+std::vector<std::string> Exercicio::teoria() const {
+    const fs::path arquivo = raiz / "conteudo/teoria" / topico / (nome + ".txt");
+    return fs::exists(arquivo) ? texto::linhas(ler_arquivo(arquivo)) : std::vector<std::string>();
+}
+
 std::optional<std::string> Exercicio::entrada() const {
     return bloco_do_cabecalho("// Entrada do programa:");
 }

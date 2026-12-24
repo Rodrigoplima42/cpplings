@@ -1,0 +1,25 @@
+Um candidato de verdade
+
+Procurar o maior é segurar um candidato e trocar quando aparece um melhor. A
+dúvida é quem começa. Um valor inventado pode ganhar de todos, e aí a
+resposta é alguém que nem estava na lista.
+
+O mesmo acontece ao procurar o menor:
+
+    std::vector<int> precos = {30, 12, 45};
+    int menor = 0;
+    for (int preco : precos) {
+        if (preco < menor) {
+            menor = preco;
+        }
+    }
+    menor   // 0
+
+Nenhum produto custa zero. O candidato precisa sair da própria lista.
+
+A biblioteca traz isso pronto em <algorithm>, e lá o cuidado já foi tomado:
+
+    std::ranges::min(precos)   // 12
+
+Onde se erra: na lista vazia. Nela não existe menor, nem maior, nem primeiro
+item. É preciso conferir antes e decidir o que responder nesse caso.

@@ -1,0 +1,22 @@
+O ciclo do for
+
+O começo roda uma vez só. Depois vem o ciclo: conferir a condição, rodar o
+corpo, dar o passo, conferir de novo. A condição é testada antes de cada
+volta, até da primeira, então o laço pode não rodar nenhuma vez.
+
+    for (int i = 10; i > 0; i -= 3) {
+        std::cout << i << " ";
+    }
+
+    // 10 7 4 1
+
+O passo não precisa ser de um em um. E o i só existe dentro do for: some
+quando ele acaba.
+
+O costume em C++ é contar a partir de 0 e parar antes do total, com <. São 5
+voltas em i < 5, de 0 a 4, e isso combina com as posições das listas, que
+também começam em 0.
+
+Onde se erra: dar uma volta a mais ou a menos. É tão comum que tem nome,
+off-by-one. Para conferir, pense só na última volta: com que valor de i ela
+roda?

@@ -1,0 +1,25 @@
+Um pedido de conferência
+
+Para o C++, um engano na assinatura não é erro. Ele entende que você criou
+outro método, parecido com o da mãe, e ela continua usando o dela. Nada
+quebra, só não funciona. O override pede ao compilador que confira:
+
+    class Botao {
+    public:
+        virtual void clicar(int vezes) {}
+    };
+
+    class Salvar : public Botao {
+    public:
+        void clicar(double vezes) override {}   // não compila
+    };
+
+O nome, os tipos dos parâmetros e o const do fim precisam ser os mesmos.
+
+Ele é opcional e não muda nada no programa pronto. Mesmo assim, use sempre.
+Se um dia a assinatura mudar na mãe, todas as filhas que ficaram para trás
+param de compilar, e você fica sabendo.
+
+Onde se erra: apagar o override para o erro sumir. Ele só mostrou a
+diferença, que continua lá. Compare as duas assinaturas da esquerda para a
+direita, até o fim.

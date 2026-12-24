@@ -1,0 +1,25 @@
+Uma fila de perguntas
+
+O programa faz uma pergunta de cada vez, entra no primeiro bloco em que a
+resposta é sim e pula todos os outros, mesmo que alguns também dessem sim.
+
+    int km = 120;
+    std::string faixa;
+    if (km < 50) {
+        faixa = "cidade";
+    } else if (km < 200) {
+        faixa = "região";
+    } else {
+        faixa = "viagem";
+    }
+    faixa   // "região"
+
+Chegar à segunda pergunta já diz que a primeira falhou. Por isso não é
+preciso escrever km >= 50 && km < 200.
+
+Vários if separados são outra coisa: todos são testados, e mais de um bloco
+pode rodar.
+
+Onde se erra: pôr a condição mais larga na frente. Ela engole os casos das
+seguintes. O compilador não avisa, porque o código é válido. Para conferir,
+siga a fila com um valor de cada faixa.

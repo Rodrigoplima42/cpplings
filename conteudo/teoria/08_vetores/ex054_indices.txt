@@ -1,0 +1,22 @@
+Quem confere a posição
+
+Os colchetes fazem uma conta, o endereço do começo mais tantos itens, e vão
+direto lá, sem perguntar se existe. É o máximo de velocidade e nenhuma
+proteção.
+
+    std::vector<int> v = {10, 20, 30};
+    v[1]      // 20
+    v.at(1)   // 20
+    v.at(3)   // std::out_of_range
+
+O at confere e lança uma exceção, que dá para tratar. Se a posição vem de
+fora, como de um número digitado, use o at.
+
+Ler além do fim já causou falhas famosas. No Heartbleed, de 2014, servidores
+do mundo inteiro entregavam pedaços da memória a quem pedisse mais do que
+existia, e ali havia até senhas.
+
+Também não existe posição negativa. v[-1] não é o último, como em Python.
+
+Onde se erra: fazer size() - 1 em uma lista vazia. O size() é sem sinal, e o
+resultado não é -1, e sim um número gigantesco. Confira antes com v.empty().

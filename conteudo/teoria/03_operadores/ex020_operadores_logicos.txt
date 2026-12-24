@@ -1,0 +1,20 @@
+Quando a segunda nem é olhada
+
+&& e || são preguiçosos, de propósito. Se o primeiro lado já decide a
+resposta, o segundo não é calculado. Com &&, basta um false à esquerda. Com
+||, basta um true.
+
+    int total = 10;
+    int partes = 0;
+    partes != 0 && total / partes > 2   // false
+
+Se a divisão por zero fosse feita, o programa cairia. A ordem protege:
+primeiro a condição que garante, depois a que depende dela. Você vai ver
+isso o tempo todo em C++.
+
+Para negar uma combinação, o operador também troca. O contrário de "tem
+chave e tem luz" é "não tem chave ou não tem luz".
+
+Onde se erra: escrever como se fala. Para "nota entre 5 e 7", 5 < nota < 7
+não serve. Ele compara 5 < nota, que dá 0 ou 1, e depois compara esse 0 ou 1
+com 7. São duas comparações completas, unidas por &&.

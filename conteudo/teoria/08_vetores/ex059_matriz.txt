@@ -1,0 +1,24 @@
+Uma lista de listas
+
+Em uma tabela feita com vector, cada linha é uma lista completa. O primeiro
+par de colchetes escolhe a linha, e o segundo escolhe algo dentro dela. Leia
+por partes:
+
+    std::vector<std::string> mapa = {"..#", "#.."};
+    mapa[0]      // "..#"
+    mapa[0][2]   // '#'
+
+mapa[0] já é um texto, e [2] é o terceiro caractere dele.
+
+Para criar uma tabela cheia de zeros, dê a quantidade de linhas e uma linha
+pronta como modelo:
+
+    std::vector<std::vector<int>> t(2, std::vector<int>(5, 0));
+    t.size()      // 2
+    t[0].size()   // 5
+
+Perguntar os tamanhos à própria tabela, como aqui, é mais seguro que
+escrever os números no laço.
+
+Onde se erra: inverter os índices. Em uma tabela quadrada nada quebra, e o
+resultado só sai trocado. Se um dos lados é menor, o programa sai da tabela.

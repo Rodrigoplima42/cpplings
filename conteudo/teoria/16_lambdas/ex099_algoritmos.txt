@@ -1,0 +1,21 @@
+Laços que já têm nome
+
+Um for pode estar fazendo qualquer coisa, e é preciso ler para saber.
+std::count já diz que está contando. Os algoritmos da biblioteca têm nome,
+foram muito testados e servem para várias coleções.
+
+    std::vector<int> v = {3, 5, 3};
+    std::count(v.begin(), v.end(), 3)          // 2
+    std::accumulate(v.begin(), v.end(), 100)   // 111
+
+O último argumento do accumulate é o começo da conta. O resultado parcial
+fica guardado no tipo dele, e não no dos itens, e é convertido a cada soma.
+
+Por isso ele junta até textos, se o começo for um std::string:
+
+    std::vector<std::string> p = {"a", "b"};
+    std::accumulate(p.begin(), p.end(), std::string("x"))   // "xab"
+
+Onde se erra: ninguém avisa que o começo tem o tipo errado. O programa
+compila e dá um resultado quase certo, que é o pior tipo de erro. Desconfie
+quando uma soma de decimais der um número redondo.

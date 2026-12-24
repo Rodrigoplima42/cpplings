@@ -1,0 +1,24 @@
+Enquanto for verdade
+
+Use o for quando você sabe quantas voltas são, e o while quando só sabe a
+hora de parar: até achar, até acabar, até alguém desistir.
+
+    int bacterias = 1;
+    int horas = 0;
+    while (bacterias < 1000) {
+        bacterias *= 2;
+        horas++;
+    }
+    horas   // 10
+
+Ninguém disse que seriam 10 voltas. O laço descobriu.
+
+Três coisas precisam combinar: o valor antes do laço, a condição e a linha
+que aproxima esse valor do fim. Se faltar a última, a condição nunca fica
+falsa. No terminal, Ctrl + C encerra um programa preso assim.
+
+Às vezes o laço sem fim é de propósito. Um jogo ou um servidor roda em while
+(true) e sai com um break, que você verá logo mais.
+
+Onde se erra: mudar o valor na direção errada. Ele se afasta do fim a cada
+volta, e parece que falta tudo, quando só o sinal está trocado.

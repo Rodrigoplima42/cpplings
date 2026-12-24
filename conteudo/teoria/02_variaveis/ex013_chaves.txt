@@ -1,0 +1,26 @@
+Três jeitos de nascer
+
+O C++ tem mais de 40 anos, e juntou várias formas de dar o primeiro valor.
+Estas três fazem a mesma coisa:
+
+    int a = 5;
+    int b(5);
+    int c{5};
+    a + b + c   // 15
+
+As chaves são as mais novas, de 2011, e vieram com uma proteção: recusam uma
+conversão que possa perder informação.
+
+    int d = 3.9;
+    d             // 3
+    int e{3.9};   // não compila
+
+A mensagem chama isso de narrowing, estreitar: pôr um valor em um lugar mais
+apertado. Vale também de long long para int, se o compilador não puder
+provar que cabe.
+
+Com listas, as chaves ainda têm outro papel: dizem quais são os itens. Você
+verá isso nos vectors.
+
+Onde se erra: achar que só uma das formas é a certa. Em código de verdade
+você vai encontrar as três, e vale reconhecer todas.

@@ -1,0 +1,27 @@
+Laços em camadas
+
+O laço de dentro é só o corpo do de fora. A cada volta do de fora, ele
+começa do zero e vai até o fim. As voltas se multiplicam:
+
+    int voltas = 0;
+    for (int hora = 0; hora < 24; hora++) {
+        for (int minuto = 0; minuto < 60; minuto++) {
+            voltas++;
+        }
+    }
+    voltas   // 1440
+
+O de dentro enxerga a variável do de fora, e os limites dele podem depender
+dela. Aí cada volta tem um tamanho:
+
+    for (int a = 1; a <= 3; a++) {
+        for (int b = a; b <= 3; b++) {
+            std::cout << a << b << " ";
+        }
+    }
+
+    // 11 12 13 22 23 33
+
+Onde se erra: trocar as variáveis, com um i no lugar de um j. São letras
+parecidas, e o programa compila. Nomes que dizem o que são, como linha e
+coluna, evitam isso.
